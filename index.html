@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>منوی دیجیتال کافه لاوین | Lavin Cafe</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت جامع کافه لاوین | Lavin Cafe Admin</title>
 
     <!-- Vazirmatn Font -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
@@ -11,803 +11,2442 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- html2pdf Library for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- QRCode Generator Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
     <style>
         :root {
             --bg-main: #070a12;
-            --bg-surface: rgba(15, 23, 42, 0.85);
-            --bg-glass: rgba(20, 29, 49, 0.72);
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-glow: rgba(245, 158, 11, 0.35);
+            --bg-card: rgba(15, 23, 42, 0.88);
+            --border-card: rgba(255, 255, 255, 0.08);
             --neon-amber: #f59e0b;
-            --amber-dark: #d97706;
             --neon-cyan: #06b6d4;
             --neon-green: #10b981;
             --neon-rose: #f43f5e;
+            --neon-purple: #8b5cf6;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Vazirmatn', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: var(--bg-main); }
-        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 4px; }
 
         body {
             background-color: var(--bg-main);
-            background-image: 
-                radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.07) 0%, transparent 45%);
             color: var(--text-main);
             min-height: 100vh;
             padding-bottom: 50px;
             overflow-x: hidden;
         }
 
-        .app-header {
-            background: rgba(7, 10, 18, 0.88);
+        .glass-header {
+            background: rgba(10, 15, 28, 0.94);
             backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-card);
             position: sticky;
             top: 0;
-            z-index: 40;
-            padding: 14px 18px;
+            z-index: 50;
+            padding: 14px 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
         }
 
-        .header-inner {
-            max-width: 720px;
+        .header-container {
+            max-width: 1600px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
-        .brand-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .brand-logo {
-            width: 40px;
-            height: 40px;
-            border-radius: 13px;
-            background: linear-gradient(135deg, var(--neon-amber), var(--amber-dark));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #000;
-            font-size: 19px;
-            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
-        }
-
-        .table-pill {
+        .sync-pill {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(245, 158, 11, 0.14);
-            color: var(--neon-amber);
-            border: 1px solid rgba(245, 158, 11, 0.35);
             padding: 6px 12px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: 800;
-        }
-
-        .container {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 16px 16px 30px;
-        }
-
-        .spotlight-card {
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(15, 23, 42, 0.92) 60%, rgba(6, 182, 212, 0.12) 100%);
-            border: 1px solid var(--border-glow);
-            border-radius: 20px;
-            padding: 18px;
-            margin-bottom: 20px;
-            position: relative;
+            background: rgba(6, 182, 212, 0.14);
+            color: var(--neon-cyan);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            max-width: 340px;
             overflow: hidden;
-            cursor: pointer;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        .spotlight-card:active { transform: scale(0.985); }
-
-        .spotlight-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: var(--neon-amber);
-            color: #000;
-            font-size: 10px;
-            font-weight: 900;
-            padding: 3px 10px;
-            border-radius: 20px;
-            margin-bottom: 8px;
+        .sync-pill.ok {
+            background: rgba(16, 185, 129, 0.14);
+            color: var(--neon-green);
+            border-color: rgba(16, 185, 129, 0.35);
         }
 
-        .search-wrapper {
-            position: relative;
-            margin-bottom: 16px;
+        .sync-pill.err {
+            background: rgba(244, 63, 94, 0.16);
+            color: var(--neon-rose);
+            border-color: rgba(244, 63, 94, 0.4);
         }
 
-        .search-input {
-            width: 100%;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 12px 42px 12px 38px;
-            color: #fff;
-            font-size: 13px;
+        .container { max-width: 1600px; margin: 0 auto; padding: 24px; }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 20px;
             transition: all 0.25s ease;
         }
 
-        .search-input:focus {
-            outline: none;
-            border-color: var(--neon-amber);
-            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+        .grid-kpi {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
         }
 
-        .search-icon {
-            position: absolute;
-            right: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 14px;
-            pointer-events: none;
-        }
-
-        .clear-search {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255,255,255,0.1);
-            border: none;
-            color: var(--text-muted);
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            font-size: 11px;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .categories-bar {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding: 4px 2px 12px;
-            margin-bottom: 14px;
-            scrollbar-width: none;
-        }
-        .categories-bar::-webkit-scrollbar { display: none; }
-
-        .cat-chip {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-muted);
-            padding: 8px 16px;
+        .btn {
+            padding: 9px 16px;
             border-radius: 12px;
+            border: none;
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            transition: 0.2s;
+            white-space: nowrap;
         }
 
-        .cat-chip.active {
-            background: linear-gradient(135deg, var(--neon-amber), var(--amber-dark));
-            color: #000;
-            border-color: transparent;
-            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
-            transform: translateY(-1px);
-        }
+        .btn-primary { background: linear-gradient(135deg, var(--neon-amber), #d97706); color: #000; }
+        .btn-primary:hover { box-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.05); color: var(--text-main); border: 1px solid var(--border-card); }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
+        .btn-danger { background: rgba(244, 63, 94, 0.18); color: var(--neon-rose); border: 1px solid rgba(244, 63, 94, 0.4); }
+        .btn-danger:hover { background: var(--neon-rose); color: #fff; }
+        .btn-green { background: rgba(16, 185, 129, 0.18); color: var(--neon-green); border: 1px solid rgba(16, 185, 129, 0.4); }
+        .btn-green:hover { background: var(--neon-green); color: #000; }
+        .btn-purple { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); }
+        .btn-purple:hover { background: var(--neon-purple); color: #fff; }
+        .btn-cyan { background: rgba(6, 182, 212, 0.18); color: var(--neon-cyan); border: 1px solid rgba(6, 182, 212, 0.4); }
+        .btn-cyan:hover { background: var(--neon-cyan); color: #000; }
 
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            padding: 0 4px;
-        }
-
-        .menu-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .item-card {
-            background: var(--bg-glass);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border-subtle);
-            border-radius: 18px;
-            padding: 15px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 14px;
+        .status-toggle-btn {
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            border: none;
             cursor: pointer;
-            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-            animation: cardFadeUp 0.35s ease backwards;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .status-toggle-btn.available {
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--neon-green);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+        .status-toggle-btn.available:hover {
+            background: rgba(16, 185, 129, 0.28);
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+        }
+        .status-toggle-btn.soldout {
+            background: rgba(244, 63, 94, 0.16);
+            color: var(--neon-rose);
+            border: 1px solid rgba(244, 63, 94, 0.4);
+        }
+        .status-toggle-btn.soldout:hover {
+            background: rgba(244, 63, 94, 0.28);
+            box-shadow: 0 0 12px rgba(244, 63, 94, 0.25);
         }
 
-        .item-card:hover {
-            border-color: rgba(245, 158, 11, 0.35);
-            background: rgba(24, 34, 58, 0.85);
-        }
-
-        .item-card:active { transform: scale(0.985); }
-        .item-card.unavailable { opacity: 0.58; }
-
-        @keyframes cardFadeUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .item-icon-box {
-            width: 50px;
-            height: 50px;
+        .bulk-toolbar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
             border-radius: 14px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+        }
+        .bulk-toolbar.visible { display: flex; }
+
+        .row-checkbox {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--neon-amber);
+            cursor: pointer;
+        }
+
+        .stepper-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 3px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border-card);
+        }
+
+        .stepper-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
-            color: var(--neon-amber);
-            flex-shrink: 0;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.15s;
         }
 
-        .item-info { flex: 1; min-width: 0; }
+        .stepper-btn:hover { background: var(--neon-amber); color: #000; }
 
-        .item-badges-row {
+        .nav-switcher {
+            display: flex;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border-card);
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        .nav-btn {
+            padding: 8px 14px;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
             display: flex;
             align-items: center;
             gap: 6px;
-            flex-wrap: wrap;
-            margin-bottom: 4px;
+            white-space: nowrap;
         }
 
-        .psy-badge {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 8px;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
+        .nav-btn.active {
+            background: var(--neon-amber);
+            color: #000;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
         }
 
-        .badge-hot { background: rgba(245, 158, 11, 0.16); color: var(--neon-amber); }
-        .badge-cyan { background: rgba(6, 182, 212, 0.16); color: var(--neon-cyan); }
-        .badge-out { background: rgba(244, 63, 94, 0.16); color: var(--neon-rose); }
+        .view-section { display: none; }
+        .view-section.active { display: block; }
 
-        .item-name {
-            font-size: 14px;
-            font-weight: 800;
-            color: #fff;
-            margin-bottom: 4px;
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid var(--border-card);
+            background: var(--bg-card);
         }
 
-        .item-desc {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            line-height: 1.5;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 13px;
         }
 
-        .item-price-col {
-            text-align: left;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .price-tag {
-            font-size: 14px;
-            font-weight: 900;
+        .custom-table th {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 14px 16px;
             color: var(--neon-amber);
+            font-weight: 800;
+            border-bottom: 1px solid var(--border-card);
+            white-space: nowrap;
         }
 
-        .price-unit {
-            font-size: 10px;
-            font-weight: 600;
-            color: var(--text-muted);
+        .custom-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            vertical-align: middle;
+            white-space: nowrap;
         }
 
-        .detail-hint {
-            font-size: 10px;
-            color: var(--neon-cyan);
-            background: rgba(6, 182, 212, 0.1);
-            padding: 3px 8px;
-            border-radius: 8px;
+        .custom-table tr:hover { background: rgba(255, 255, 255, 0.025); }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
         }
 
-        .modal-backdrop {
+        .modal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(3, 6, 12, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(14px);
             z-index: 100;
-            align-items: flex-end;
+            align-items: center;
             justify-content: center;
-            padding: 12px;
+            padding: 16px;
         }
-
-        @media (min-width: 600px) {
-            .modal-backdrop { align-items: center; }
-        }
-
-        .modal-backdrop.active { display: flex; }
-
-        .detail-sheet {
-            background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+        .modal.active { display: flex; }
+        .modal-content {
+            background: #0c1222;
             border: 1px solid rgba(245, 158, 11, 0.35);
-            border-radius: 26px;
+            border-radius: 20px;
             width: 100%;
-            max-width: 460px;
-            padding: 22px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
-            animation: sheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: 750px;
+            padding: 24px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        @keyframes sheetUp {
-            from { opacity: 0; transform: translateY(30px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.92) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        .option-group-title {
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--text-main);
-            margin: 14px 0 8px;
+        .confirm-modal { z-index: 300; }
+        .confirm-box {
+            background: linear-gradient(160deg, #0f172a 0%, #090d16 100%);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(244, 63, 94, 0.15);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 380px;
+            padding: 26px 22px;
+            text-align: center;
+            animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .confirm-icon-ring {
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            margin: 0 auto 16px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
+            font-size: 26px;
+            background: rgba(244, 63, 94, 0.14);
+            color: var(--neon-rose);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.2);
         }
-
-        .option-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
+        .confirm-box.warning-mode {
+            border-color: rgba(245, 158, 11, 0.45);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(245, 158, 11, 0.15);
         }
-
-        .opt-pill {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-muted);
-            padding: 7px 12px;
-            border-radius: 10px;
-            font-size: 11.5px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.18s;
-        }
-
-        .opt-pill.selected {
-            background: rgba(245, 158, 11, 0.18);
-            border-color: var(--neon-amber);
+        .confirm-box.warning-mode .confirm-icon-ring {
+            background: rgba(245, 158, 11, 0.14);
             color: var(--neon-amber);
+            border-color: rgba(245, 158, 11, 0.35);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
         }
 
-        .close-sheet-btn {
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+        .form-control {
             width: 100%;
-            margin-top: 20px;
-            padding: 12px;
-            border-radius: 14px;
-            border: none;
-            background: linear-gradient(135deg, var(--neon-amber), var(--amber-dark));
-            color: #000;
+            background: #060a12;
+            border: 1px solid var(--border-card);
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: white;
             font-size: 13px;
-            font-weight: 900;
-            cursor: pointer;
-            transition: 0.2s;
+        }
+        .form-control:focus { outline: none; border-color: var(--neon-amber); }
+
+        #toast {
+            position: fixed; bottom: 24px; left: 24px;
+            background: rgba(16, 185, 129, 0.95); color: #000; font-weight: 800;
+            padding: 14px 22px; border-radius: 14px; font-size: 13px;
+            display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.35);
+            transform: translateY(100px); opacity: 0; transition: all 0.3s ease; z-index: 200;
+        }
+        #toast.show { transform: translateY(0); opacity: 1; }
+
+        .progress-bar-bg {
+            background: rgba(255,255,255,0.05);
+            height: 8px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            background: var(--neon-amber);
+            transition: width 0.4s ease;
         }
 
-        .footer-box {
-            text-align: center;
-            margin-top: 34px;
-            padding-top: 18px;
-            border-top: 1px solid var(--border-subtle);
-            font-size: 11px;
-            color: var(--text-muted);
+        .shift-calc-box {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .shift-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+        .shift-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .qr-card-preview {
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            border: 2px solid #f59e0b;
+        }
+        .qr-code-holder {
+            padding: 8px;
+            background: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
     </style>
 </head>
 <body>
 
-    <header class="app-header">
-        <div class="header-inner">
-            <div class="brand-box">
-                <div class="brand-logo">
+    <!-- Admin Header -->
+    <header class="glass-header">
+        <div class="header-container">
+            <div style="display:flex; align-items:center; gap:14px;">
+                <div style="width:44px; height:44px; border-radius:14px; background:linear-gradient(135deg, var(--neon-amber), #d97706); display:flex; align-items:center; justify-content:center; color:#000; font-size:22px;">
                     <i class="fa-solid fa-mug-hot"></i>
                 </div>
                 <div>
-                    <h1 style="font-size:15px; font-weight:900; color:#fff;">کافه لاوین</h1>
-                    <span style="font-size:10px; color:var(--text-muted); display:block;">منوی دیجیتال و هوشمند</span>
+                    <h1 style="font-size:17px; font-weight:900; color:white;">مدیریت جامع کافه لاوین</h1>
                 </div>
             </div>
-            <div id="tableBadgeContainer"></div>
+
+            <div class="nav-switcher">
+                <button class="nav-btn active" onclick="switchTab('inventory', this)"><i class="fa-solid fa-list-check"></i> منو</button>
+                <button class="nav-btn" onclick="switchTab('financials', this)"><i class="fa-solid fa-chart-line"></i> آنالیز مالی</button>
+                <button class="nav-btn" onclick="switchTab('loyalty', this)"><i class="fa-solid fa-users"></i> باشگاه مشتریان</button>
+                <button class="nav-btn" onclick="switchTab('ingredients', this)"><i class="fa-solid fa-boxes-stacked"></i> انبار مواد</button>
+                <button class="nav-btn" onclick="switchTab('shifts', this)"><i class="fa-solid fa-cash-register"></i> تسویه شیفت</button>
+                <button class="nav-btn" onclick="switchTab('invoices', this)"><i class="fa-solid fa-file-invoice-dollar"></i> فاکتورها</button>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span id="adminCloudStatus" class="sync-pill"><i class="fa-solid fa-cloud"></i> در حال بررسی ابر...</span>
+                <button class="btn btn-secondary" onclick="pushMenuToJSONBin(true, 'همگام‌سازی دستی با منوی مشتری انجام شد.')" title="ارسال فوری به مشتری"><i class="fa-solid fa-rotate"></i> همگام‌سازی</button>
+                <button class="btn btn-purple" onclick="openBulkPriceModal('all')"><i class="fa-solid fa-tags"></i> تغییر گروهی قیمت</button>
+                <button class="btn btn-green" onclick="openInvoiceModal()"><i class="fa-solid fa-receipt"></i> فاکتور جدید</button>
+                <button class="btn btn-secondary" onclick="openQrModal()"><i class="fa-solid fa-qrcode text-amber-400"></i> QR میز</button>
+                <button class="btn btn-secondary" onclick="openCategoriesModal()"><i class="fa-solid fa-sliders text-cyan-400"></i> دسته‌ها</button>
+                <button class="btn btn-primary" onclick="openProductModal()"><i class="fa-solid fa-plus"></i> ثبت آیتم</button>
+            </div>
         </div>
     </header>
 
     <div class="container">
-        <div id="baristaSpotlightContainer"></div>
+        
+        <!-- SECTION 1: INVENTORY & MENU MANAGEMENT -->
+        <div id="tab-inventory" class="view-section active">
+            <div class="grid-kpi">
+                <div class="glass-card" style="border-right: 4px solid var(--neon-amber);">
+                    <p style="font-size:11px; color:var(--text-muted);">کل محصولات</p>
+                    <h2 id="kpi-total" style="font-size:18px; font-weight:900; margin-top:4px;">0</h2>
+                </div>
+                <div class="glass-card" style="border-right: 4px solid var(--neon-cyan);">
+                    <p style="font-size:11px; color:var(--text-muted);">دسته‌بندی‌های فعال</p>
+                    <h2 id="kpi-cats" style="font-size:18px; font-weight:900; margin-top:4px;">0</h2>
+                </div>
+                <div class="glass-card" style="border-right: 4px solid var(--neon-rose);">
+                    <p style="font-size:11px; color:var(--text-muted);">آیتم‌های تمام‌شده</p>
+                    <h2 id="kpi-soldout" style="font-size:18px; font-weight:900; margin-top:4px; color:var(--neon-rose);">0</h2>
+                </div>
+                <div class="glass-card" style="border-right: 4px solid var(--neon-green);">
+                    <p style="font-size:11px; color:var(--text-muted);">فروش امروز</p>
+                    <h2 id="kpi-today-sales" style="font-size:15px; font-weight:900; margin-top:4px; color:var(--neon-green);">۰ تومان</h2>
+                </div>
+                <div class="glass-card" style="border-right: 4px solid var(--neon-purple);">
+                    <p style="font-size:11px; color:var(--text-muted);">ارزش سرمایه منو</p>
+                    <h2 id="kpi-menu-value" style="font-size:15px; font-weight:900; margin-top:4px; color:var(--neon-purple);">۰ تومان</h2>
+                </div>
+            </div>
 
-        <div class="search-wrapper">
-            <i class="fa-solid fa-magnifying-glass search-icon"></i>
-            <input type="text" id="menuSearchInput" class="search-input" placeholder="جستجو در نوشیدنی‌ها، کیک‌ها و منو..." oninput="handleSearchInput()">
-            <button type="button" id="clearSearchBtn" class="clear-search" onclick="clearSearch()"><i class="fa-solid fa-xmark"></i></button>
+            <!-- Filter & Search Bar -->
+            <div class="glass-card" style="margin-bottom:14px; padding:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; flex:1; min-width:260px;">
+                    <input type="text" id="adminSearch" class="form-control" placeholder="جستجوی نام محصول، توضیحات..." style="max-width:240px;" oninput="renderAdminTable()">
+                    <select id="filterCategory" class="form-control" style="max-width:170px;" onchange="renderAdminTable()">
+                        <option value="ALL">همه دسته‌بندی‌ها</option>
+                    </select>
+                    <select id="filterStatus" class="form-control" style="max-width:160px;" onchange="renderAdminTable()">
+                        <option value="ALL">همه وضعیت‌ها</option>
+                        <option value="موجود">فقط موجود</option>
+                        <option value="تمام شده">فقط تمام شده</option>
+                    </select>
+                    <button type="button" class="btn btn-secondary" onclick="resetMenuFilters()" title="پاک کردن فیلترها">
+                        <i class="fa-solid fa-filter-circle-xmark"></i> ریست
+                    </button>
+                </div>
+
+                <a href="index.html" target="_blank" class="btn btn-secondary" style="color:var(--neon-cyan);">
+                    <i class="fa-solid fa-eye"></i> پیش‌نمایش زنده منوی مشتری
+                </a>
+            </div>
+
+            <!-- Bulk Actions Toolbar -->
+            <div id="bulkToolbar" class="bulk-toolbar">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="badge" style="background:rgba(139,92,246,0.25); color:#ddd6fe;">
+                        <i class="fa-solid fa-check-square"></i> <span id="selectedCountText">0</span> آیتم انتخاب شده
+                    </span>
+                    <button type="button" class="btn btn-secondary" style="padding:5px 10px; font-size:11px;" onclick="clearSelectedProducts()">لغو انتخاب</button>
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <button type="button" class="btn btn-green" style="padding:6px 12px; font-size:11px;" onclick="bulkSetStatus('موجود')">
+                        <i class="fa-solid fa-check"></i> موجود کردن انتخاب‌شده‌ها
+                    </button>
+                    <button type="button" class="btn btn-danger" style="padding:6px 12px; font-size:11px;" onclick="bulkSetStatus('تمام شده')">
+                        <i class="fa-solid fa-ban"></i> تمام‌شده کردن انتخاب‌شده‌ها
+                    </button>
+                    <button type="button" class="btn btn-purple" style="padding:6px 12px; font-size:11px;" onclick="openBulkPriceModal('selected')">
+                        <i class="fa-solid fa-coins"></i> تغییر قیمت انتخاب‌شده‌ها
+                    </button>
+                    <select id="bulkTargetCategory" class="form-control" style="width:auto; padding:6px 10px; font-size:11px;" onchange="bulkChangeCategory(this.value)">
+                        <option value="">تغییر دسته به...</option>
+                    </select>
+                    <button type="button" class="btn btn-danger" style="padding:6px 12px; font-size:11px;" onclick="bulkDeleteProducts()">
+                        <i class="fa-solid fa-trash"></i> حذف گروهی
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th style="width:42px; text-align:center;">
+                                <input type="checkbox" id="selectAllCheckbox" class="row-checkbox" onchange="toggleSelectAll(this.checked)" title="انتخاب همه آیتم‌های فیلترشده">
+                            </th>
+                            <th>نام محصول</th>
+                            <th>دسته‌بندی</th>
+                            <th>قیمت خرید (تومان)</th>
+                            <th>قیمت فروش (تومان)</th>
+                            <th>حاشیه سود واحد</th>
+                            <th>وضعیت آنی</th>
+                            <th>عملیات مدیر</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
         </div>
 
-        <div class="categories-bar" id="categoriesNav"></div>
+        <!-- SECTION 2: FINANCIAL ANALYTICS & DAILY SUMMARY -->
+        <div id="tab-financials" class="view-section">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:20px;">
+                <div class="glass-card">
+                    <h3 style="font-size:15px; font-weight:800; color:var(--neon-green); margin-bottom:16px;">
+                        <i class="fa-solid fa-sack-dollar"></i> سررسید مالی و سود امروز (کافه لاوین)
+                    </h3>
+                    <div style="display:flex; flex-direction:column; gap:12px;">
+                        <div style="background:rgba(0,0,0,0.3); padding:12px; border-radius:12px; display:flex; justify-content:space-between;">
+                            <span style="color:var(--text-muted); font-size:12px;">تعداد فاکتورهای امروز:</span>
+                            <strong id="finTodayCount" style="color:white;">0 فاکتور</strong>
+                        </div>
+                        <div style="background:rgba(0,0,0,0.3); padding:12px; border-radius:12px; display:flex; justify-content:space-between;">
+                            <span style="color:var(--text-muted); font-size:12px;">مجموع کل فروش امروز:</span>
+                            <strong id="finTodayTotal" style="color:var(--neon-green);">۰ تومان</strong>
+                        </div>
+                        <div style="background:rgba(0,0,0,0.3); padding:12px; border-radius:12px; display:flex; justify-content:space-between;">
+                            <span style="color:var(--text-muted); font-size:12px;">سود ناخالص برآوردی امروز:</span>
+                            <strong id="finTodayProfit" style="color:var(--neon-amber);">۰ تومان</strong>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="section-header">
-            <h2 id="currentCategoryTitle" style="font-size:14px; font-weight:800; color:#fff;">همه آیتم‌های منو</h2>
-            <span id="itemsCountBadge" style="font-size:11px; color:var(--text-muted);">۰ آیتم</span>
+                <div class="glass-card">
+                    <h3 style="font-size:15px; font-weight:800; color:var(--neon-amber); margin-bottom:16px;">
+                        <i class="fa-solid fa-chart-pie"></i> تحلیل حاشیه سود دسته‌بندی‌ها
+                    </h3>
+                    <div id="categoryFinancialList" style="display:flex; flex-direction:column; gap:12px;"></div>
+                </div>
+            </div>
         </div>
 
-        <div class="menu-list" id="menuItemsContainer"></div>
+        <!-- SECTION 3: LOYALTY CLUB -->
+        <div id="tab-loyalty" class="view-section">
+            <div class="glass-card" style="margin-bottom:16px; padding:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div>
+                    <h3 style="font-size:15px; font-weight:800; color:var(--neon-amber);"><i class="fa-solid fa-users"></i> باشگاه مشتریان و وفاداری (Lavin Club)</h3>
+                    <p style="font-size:11px; color:var(--text-muted); margin-top:2px;">با کلیک روی دکمه‌های +/- مراجعات، امتیاز مشتریان به‌روزرسانی می‌شود.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openCustomerModal()"><i class="fa-solid fa-user-plus"></i> ثبت مشتری جدید</button>
+            </div>
+            <div class="table-container">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>نام و نام خانوادگی</th>
+                            <th>شماره تماس</th>
+                            <th>تعداد مراجعات</th>
+                            <th>امتیاز وفاداری</th>
+                            <th>سطح عضویت</th>
+                            <th>عملیات مدیر</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerTableBody"></tbody>
+                </table>
+            </div>
+        </div>
 
-        <div class="footer-box">
-            <p style="color:#fff; font-weight:700; margin-bottom:4px;">لحظات خوشی را در کافه لاوین برای شما آرزومندیم</p>
-            <p>ساعات پذیرایی: ۸ صبح الی ۱۲ شب</p>
+        <!-- SECTION 4: INGREDIENT INVENTORY -->
+        <div id="tab-ingredients" class="view-section">
+            <div class="glass-card" style="margin-bottom:16px; padding:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <h3 style="font-size:15px; font-weight:800; color:var(--neon-cyan);"><i class="fa-solid fa-boxes-stacked"></i> مدیریت انبار مواد اولیه کافه</h3>
+                <button class="btn btn-primary" onclick="openIngredientModal()"><i class="fa-solid fa-plus"></i> افزودن ماده اولیه</button>
+            </div>
+            <div class="table-container">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>نام ماده اولیه</th>
+                            <th>موجودی فعلی</th>
+                            <th>واحد اندازه‌گیری</th>
+                            <th>حداقل هشدار</th>
+                            <th>وضعیت انبار</th>
+                            <th>عملیات مدیر</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ingredientTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SECTION 5: SIMPLIFIED PROFESSIONAL SHIFT SETTLEMENT (POS & CASH) -->
+        <div id="tab-shifts" class="view-section">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:20px; margin-bottom:24px;">
+                <div class="glass-card" style="border-top: 3px solid var(--neon-purple);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                        <h3 id="shiftFormTitle" style="font-size:15px; font-weight:800; color:var(--neon-purple);">
+                            <i class="fa-solid fa-cash-register"></i> ثبت و تسویه شیفت (POS و نقدی)
+                        </h3>
+                        <button type="button" id="cancelShiftEditBtn" class="btn btn-secondary" style="display:none; padding:4px 8px; font-size:11px;" onclick="resetShiftForm()">انصراف از ویرایش</button>
+                    </div>
+                    <form id="shiftForm" onsubmit="saveShift(event)">
+                        <input type="hidden" id="editShiftId">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                            <div class="form-group">
+                                <label>نام صندوق‌دار *</label>
+                                <input type="text" id="shiftCashier" class="form-control" placeholder="مثلاً: علی احمدی" required>
+                            </div>
+                            <div class="form-group">
+                                <label>نوبت شیفت</label>
+                                <select id="shiftPeriod" class="form-control">
+                                    <option value="شیفت صبح">شیفت صبح</option>
+                                    <option value="شیفت عصر">شیفت عصر</option>
+                                    <option value="شیفت کامل روزانه">شیفت کامل روزانه</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                            <div class="form-group">
+                                <label>فروش دستگاه کارتخوان (POS)</label>
+                                <input type="number" id="shiftPosSales" class="form-control" value="0" oninput="updateLiveShiftPreview()" required>
+                            </div>
+                            <div class="form-group">
+                                <label>فروش نقدی سیستمی</label>
+                                <input type="number" id="shiftCashSales" class="form-control" value="0" oninput="updateLiveShiftPreview()" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="color:var(--neon-amber); font-weight:bold;">وجه نقد شمارش‌شده واقعی در دخل (تومان) *</label>
+                            <input type="number" id="shiftActualCash" class="form-control" style="border-color:rgba(245,158,11,0.4);" placeholder="مبلغ نقد داخل صندوق..." oninput="updateLiveShiftPreview()" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>توضیحات و یادداشت شیفت</label>
+                            <input type="text" id="shiftNotes" class="form-control" placeholder="توضیحات اختیاری...">
+                        </div>
+
+                        <button type="submit" id="shiftSubmitBtn" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px; font-size:13px;">
+                            <i class="fa-solid fa-check-double"></i> ثبت و بستن شیفت
+                        </button>
+                    </form>
+                </div>
+
+                <div class="glass-card" style="border-top: 3px solid var(--neon-cyan); display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                            <h3 style="font-size:15px; font-weight:800; color:var(--neon-cyan);">
+                                <i class="fa-solid fa-scale-balanced"></i> ترازنامه لحظه‌ای صندوق
+                            </h3>
+                            <button type="button" class="btn btn-secondary" style="padding:5px 10px; font-size:11px;" onclick="autoFillFromInvoices()">
+                                <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> فراخوانی از فاکتورها
+                            </button>
+                        </div>
+
+                        <div class="shift-calc-box">
+                            <div class="shift-row">
+                                <span style="color:var(--text-muted);">فروش سیستمی نقدی:</span>
+                                <strong id="prevCashSales" style="color:var(--neon-green);">۰ تومان</strong>
+                            </div>
+                            <div class="shift-row">
+                                <span style="color:var(--text-muted);">وجه نقد شمارش‌شده واقعی:</span>
+                                <strong id="prevActualCash" style="color:var(--neon-amber);">۰ تومان</strong>
+                            </div>
+                            <div class="shift-row">
+                                <span style="color:var(--text-muted);">فروش دستگاه کارتخوان (POS):</span>
+                                <strong id="prevPosSales" style="color:#c084fc;">۰ تومان</strong>
+                            </div>
+                            <div class="shift-row" style="background:rgba(6, 182, 212, 0.08); padding:8px; border-radius:8px; border:1px solid rgba(6, 182, 212, 0.25);">
+                                <span style="color:var(--neon-cyan); font-weight:bold;">مجموع کل فروش شیفت:</span>
+                                <strong id="prevTotalShiftSales" style="color:var(--neon-cyan); font-size:14px;">۰ تومان</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="discrepancyBanner" style="margin-top:16px; padding:14px; border-radius:12px; text-align:center; background:rgba(16, 185, 129, 0.15); border:1px solid rgba(16, 185, 129, 0.4);">
+                        <span style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">وضعیت تراز نقدی صندوق:</span>
+                        <strong id="prevDiscrepancyText" style="font-size:15px; color:var(--neon-green);">بدون مغایرت نقدی</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card" style="padding:0; overflow:hidden;">
+                <div style="padding:16px; background:rgba(0,0,0,0.4); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <h3 style="font-size:15px; font-weight:800; color:white;">تاریخچه شیفت‌های تسویه‌شده</h3>
+                    <span style="font-size:11px; color:var(--text-muted);">امکان ویرایش، حذف و دانلود PDF گزارش</span>
+                </div>
+                <div class="table-container" style="border:none;">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>تاریخ و نوبت</th>
+                                <th>صندوق‌دار</th>
+                                <th>فروش کارتخوان (POS)</th>
+                                <th>فروش نقدی</th>
+                                <th>مجموع کل فروش</th>
+                                <th>وجه شمارش‌شده</th>
+                                <th>وضعیت مغایرت</th>
+                                <th>عملیات مدیر</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shiftTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6: INVOICES HISTORY -->
+        <div id="tab-invoices" class="view-section">
+            <div class="glass-card" style="margin-bottom:16px; padding:14px; display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="font-size:15px; font-weight:800; color:var(--neon-cyan);">تاریخچه فاکتورهای صادرشده</h3>
+                <button class="btn btn-green" onclick="openInvoiceModal()"><i class="fa-solid fa-plus"></i> صدور فاکتور جدید</button>
+            </div>
+            <div class="table-container">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>شماره فاکتور</th>
+                            <th>شماره میز / مشتری</th>
+                            <th>تاریخ صدور</th>
+                            <th>مبلغ کل (تومان)</th>
+                            <th>روش پرداخت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Hidden Shift Print Container for PDF Export -->
+    <div id="hiddenShiftPrintContainer" style="display:none;"></div>
+
+    <!-- MODAL 1: Add/Edit Product -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 id="modalTitle" style="font-size:16px; font-weight:800; color:var(--neon-amber);">ثبت آیتم جدید به منوی کافه لاوین</h3>
+                <i class="fa-solid fa-xmark" style="cursor:pointer; color:var(--text-muted);" onclick="closeProductModal()"></i>
+            </div>
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label>نام محصول / نوشیدنی *</label>
+                    <input type="text" id="pName" class="form-control" placeholder="مثلاً: اسپرسو دبل کافه لاوین" required>
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <div class="form-group"><label>دسته‌بندی</label><select id="pCategory" class="form-control"></select></div>
+                    <div class="form-group"><label>قیمت خرید / تمام شده (تومان)</label><input type="number" id="pCost" class="form-control" placeholder="40000" value="0"></div>
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <div class="form-group"><label>قیمت فروش (تومان) *</label><input type="number" id="pPrice" class="form-control" placeholder="85000" required></div>
+                    <div class="form-group"><label>وضعیت موجودی</label><select id="pStatus" class="form-control"><option value="موجود">موجود</option><option value="تمام شده">تمام شده</option></select></div>
+                </div>
+                <div class="form-group">
+                    <label>توضیحات کوتاه یا ترکیبات</label>
+                    <input type="text" id="pDesc" class="form-control" placeholder="ترکیب دانه‌های عربیکا...">
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:20px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeProductModal()">انصراف</button>
+                    <button type="submit" class="btn btn-primary">ذخیره آیتم</button>
+                </div>
+            </form>
         </div>
     </div>
 
-    <div class="modal-backdrop" id="itemDetailModal" onclick="if(event.target === this) closeItemModal()">
-        <div class="detail-sheet" id="detailSheetContent"></div>
+    <!-- MODAL 1.5: Bulk Price Adjustment Modal -->
+    <div class="modal" id="bulkPriceModal">
+        <div class="modal-content" style="max-width:520px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 style="font-size:16px; font-weight:800; color:#c4b5fd;"><i class="fa-solid fa-tags"></i> تغییر گروهی قیمت‌ها</h3>
+                <i class="fa-solid fa-xmark" style="cursor:pointer; color:var(--text-muted);" onclick="closeBulkPriceModal()"></i>
+            </div>
+            <form id="bulkPriceForm" onsubmit="applyBulkPriceChange(event)">
+                <div class="form-group">
+                    <label>محدوده اعمال تغییر قیمت</label>
+                    <select id="bulkPriceScope" class="form-control" onchange="renderBulkPricePreview()">
+                        <option value="all">کل آیتم‌های منو</option>
+                        <option value="category">یک دسته‌بندی خاص</option>
+                        <option value="selected">فقط آیتم‌های انتخاب‌شده در جدول</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="bulkPriceCatGroup" style="display:none;">
+                    <label>انتخاب دسته‌بندی</label>
+                    <select id="bulkPriceCategorySelect" class="form-control" onchange="renderBulkPricePreview()"></select>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <div class="form-group">
+                        <label>نوع تغییر قیمت</label>
+                        <select id="bulkPriceMode" class="form-control" onchange="renderBulkPricePreview()">
+                            <option value="percent">درصد تغییر (مثلاً +15 یا -10)</option>
+                            <option value="fixed">مبلغ ثابت به تومان (مثلاً +20000 یا -10000)</option>
+                            <option value="set">تعیین قیمت ثابت جدید (تومان)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label id="bulkPriceValueLabel">مقدار درصد (%)</label>
+                        <input type="number" id="bulkPriceValue" class="form-control" step="any" placeholder="مثلاً: 15" oninput="renderBulkPricePreview()" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>گرد کردن رقم نهایی (رندسازی)</label>
+                    <select id="bulkPriceRound" class="form-control" onchange="renderBulkPricePreview()">
+                        <option value="1000">نزدیک‌ترین ۱,۰۰۰ تومان</option>
+                        <option value="5000">نزدیک‌ترین ۵,۰۰۰ تومان</option>
+                        <option value="10000">نزدیک‌ترین ۱۰,۰۰۰ تومان</option>
+                        <option value="1">بدون گرد کردن (دقیق)</option>
+                    </select>
+                </div>
+
+                <div id="bulkPricePreviewBox" style="background:rgba(0,0,0,0.35); border:1px solid var(--border-card); border-radius:12px; padding:12px; margin-top:10px; font-size:12px;">
+                    <span style="color:var(--text-muted);">تعداد آیتم مشمول تغییر: <strong id="bulkAffectedCount" style="color:var(--neon-amber);">0</strong></span>
+                    <div id="bulkSampleList" style="margin-top:8px; display:flex; flex-direction:column; gap:6px; max-height:130px; overflow-y:auto;"></div>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:20px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeBulkPriceModal()">انصراف</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> اعمال قیمت جدید و همگام‌سازی</button>
+                </div>
+            </form>
+        </div>
     </div>
 
-    <script type="module">
-        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    <!-- MODAL 2: Invoice Modal with PDF Download -->
+    <div class="modal" id="invoiceModal">
+        <div class="modal-content" style="max-width:850px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 id="invModalTitle" style="font-size:16px; font-weight:800; color:var(--neon-green);">صدور فاکتور رسمی کافه لاوین</h3>
+                <i class="fa-solid fa-xmark" style="cursor:pointer; color:var(--text-muted);" onclick="closeInvoiceModal()"></i>
+            </div>
+            
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-bottom:14px;">
+                <div class="form-group"><label>شماره میز / مشتری</label><input type="text" id="invTableNum" class="form-control" value="میز ۴" oninput="renderInvoicePreview()"></div>
+                <div class="form-group"><label>روش پرداخت</label><select id="invPayMethod" class="form-control" onchange="renderInvoicePreview()"><option value="کارتخوان">کارتخوان</option><option value="نقدی">نقدی</option></select></div>
+                <div class="form-group"><label>تاریخ فاکتور</label><input type="text" id="invDate" class="form-control" oninput="renderInvoicePreview()"></div>
+            </div>
 
-        const SUPABASE_URL = 'https://hvhgonsbelsdfzilztht.supabase.co';
-        const SUPABASE_ANON_KEY = 'Sb_publishable_peKpXNkCwk4dZpGm2UKa5w_CK3ZG8X4';
-        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            <div style="background:rgba(0,0,0,0.3); padding:12px; border-radius:12px; margin-bottom:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <select id="invSelectProduct" class="form-control" style="flex:2; min-width:180px;"></select>
+                <input type="number" id="invAddQty" class="form-control" value="1" min="1" style="width:70px;">
+                <button class="btn btn-primary" onclick="addInvoiceItem()"><i class="fa-solid fa-plus"></i> افزودن به فاکتور</button>
+            </div>
+
+            <div style="max-height:160px; overflow-y:auto; margin-bottom:14px; border:1px solid var(--border-card); border-radius:10px;">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>نام کالا</th>
+                            <th>تعداد</th>
+                            <th>قیمت واحد</th>
+                            <th>مبلغ کل</th>
+                            <th>حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invCurrentItemsBody"></tbody>
+                </table>
+            </div>
+
+            <div id="printableInvoiceArea" style="background:#fff; color:#000; padding:18px; border-radius:12px; font-family:'Vazirmatn', sans-serif;"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+                <button class="btn btn-secondary" onclick="closeInvoiceModal()">انصراف</button>
+                <button class="btn btn-green" onclick="saveAndDownloadInvoicePDF()"><i class="fa-solid fa-file-pdf"></i> ذخیره فاکتور و دانلود PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Customer Club Add/Edit Modal -->
+    <div class="modal" id="customerModal">
+        <div class="modal-content" style="max-width:450px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 id="custModalTitle" style="font-size:16px; font-weight:800; color:var(--neon-amber);">ثبت مشتری در باشگاه وفاداری</h3>
+                <i class="fa-solid fa-xmark" style="cursor:pointer; color:var(--text-muted);" onclick="closeCustomerModal()"></i>
+            </div>
+            <form id="customerForm" onsubmit="saveCustomer(event)">
+                <input type="hidden" id="editCustId">
+                <div class="form-group"><label>نام و نام خانوادگی *</label><input type="text" id="custName" class="form-control" placeholder="سارا محمدی" required></div>
+                <div class="form-group"><label>شماره تماس (موبایل) *</label><input type="text" id="custPhone" class="form-control" placeholder="0912..." required></div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <div class="form-group"><label>تعداد مراجعات</label><input type="number" id="custVisits" class="form-control" value="1" min="0" required></div>
+                    <div class="form-group"><label>امتیاز فعلی</label><input type="number" id="custPoints" class="form-control" value="50" min="0" required></div>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:20px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeCustomerModal()">انصراف</button>
+                    <button type="submit" class="btn btn-primary">ذخیره اطلاعات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Ingredient Add/Edit Modal -->
+    <div class="modal" id="ingredientModal">
+        <div class="modal-content" style="max-width:450px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 id="ingModalTitle" style="font-size:16px; font-weight:800; color:var(--neon-cyan);">مدیریت انبار مواد اولیه</h3>
+                <i class="fa-solid fa-xmark" style="cursor:pointer; color:var(--text-muted);" onclick="closeIngredientModal()"></i>
+            </div>
+            <form id="ingredientForm" onsubmit="saveIngredient(event)">
+                <input type="hidden" id="editIngId">
+                <div class="form-group"><label>نام ماده اولیه *</label><input type="text" id="ingName" class="form-control" placeholder="دانه قهوه" required></div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <div class="form-group"><label>موجودی فعلی *</label><input type="number" id="ingStock" class="form-control" value="10" min="0" step="0.5" required></div>
+                    <div class="form-group"><label>واحد اندازه‌گیری *</label><input type="text" id="ingUnit" class="form-control" placeholder="کیلوگرم" required></div>
+                </div>
+                <div class="form-group"><label>حداقل حد هشدار کسری *</label><input type="number" id="ingMin" class="form-control" value="3" min="0" step="0.5" required></div>
+                <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:20px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeIngredientModal()">انصراف</button>
+                    <button type="submit" class="btn btn-primary">ذخیره در انبار</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 5: Categories Manager -->
+    <div class="modal" id="categoriesModal">
+        <div class="modal-content" style="max-width:450px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 style="font-size:16px; font-weight:800; color:var(--neon-cyan);">مدیریت دسته‌بندی‌ها</h3>
+                <i class="fa-solid fa-xmark" style="cursor:pointer; color:var(--text-muted);" onclick="closeCategoriesModal()"></i>
+            </div>
+            <div style="display:flex; gap:6px; margin-bottom:14px;">
+                <input type="text" id="newCatInput" class="form-control" placeholder="نام دسته‌بندی جدید...">
+                <button class="btn btn-primary" onclick="addCategory()">افزودن</button>
+            </div>
+            <div id="catList" style="display:flex; flex-direction:column; gap:6px; max-height:220px; overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 6: QR Code Generator with Reference Menu Site -->
+    <div class="modal" id="qrModal">
+        <div class="modal-content" style="max-width:480px; text-align:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 style="font-size:16px; font-weight:800; color:var(--neon-amber);"><i class="fa-solid fa-qrcode"></i> تولید آنی QR Code میزهای کافه لاوین</h3>
+                <i class="fa-solid fa-xmark" style="cursor:pointer; color:var(--text-muted);" onclick="closeQrModal()"></i>
+            </div>
+
+            <div class="form-group" style="text-align:right; background:rgba(6,182,212,0.06); border:1px solid rgba(6,182,212,0.22); padding:12px; border-radius:12px;">
+                <label style="color:var(--neon-cyan); font-weight:bold;">
+                    <i class="fa-solid fa-link"></i> آدرس / سایت منوی مشتری (رفرنس):
+                </label>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <input type="text" id="qrRefUrlInput" class="form-control" style="font-size:11px; font-family:monospace; direction:ltr; text-align:left;" placeholder="https://example.com/index.html" oninput="generateQrLink(false)">
+                    <button type="button" class="btn btn-cyan" style="padding:9px 12px;" onclick="saveQrRefUrl()" title="ذخیره آدرس رفرنس">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                    </button>
+                </div>
+                <span style="font-size:10px; color:var(--text-muted); display:block; margin-top:5px;">
+                    آدرس مرجع منوی مشتری را وارد کنید؛ پارامتر <code style="color:var(--neon-amber);">?table=شماره</code> به‌صورت خودکار به آن اضافه می‌شود.
+                </span>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr auto; gap:10px; align-items:end; text-align:right;">
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>شماره میز:</label>
+                    <input type="number" id="tableInput" class="form-control" value="1" min="1" oninput="generateQrLink(false)">
+                </div>
+                <button type="button" class="btn btn-primary" style="padding:10px 16px;" onclick="generateQrLink(true)">
+                    <i class="fa-solid fa-bolt"></i> تولید فوری QR
+                </button>
+            </div>
+
+            <div id="qrOutputBox" style="margin-top:18px;"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 7: Stylish Custom Confirm / Alert Popup -->
+    <div class="modal confirm-modal" id="customConfirmModal">
+        <div class="confirm-box" id="customConfirmBox">
+            <div class="confirm-icon-ring" id="confirmIconRing">
+                <i class="fa-solid fa-trash-can" id="confirmIcon"></i>
+            </div>
+            <h3 id="confirmTitle" style="font-size:17px; font-weight:900; color:#fff; margin-bottom:8px;">تأیید عملیات حذف</h3>
+            <p id="confirmMessage" style="font-size:13px; color:var(--text-muted); line-height:1.7; margin-bottom:22px;">آیا از انجام این عملیات اطمینان دارید؟</p>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button type="button" class="btn btn-secondary" id="confirmCancelBtn" style="flex:1; justify-content:center; padding:11px;">انصراف</button>
+                <button type="button" class="btn btn-danger" id="confirmOkBtn" style="flex:1; justify-content:center; padding:11px; background:var(--neon-rose); color:#fff;">تأیید و حذف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">
+        <i class="fa-solid fa-circle-check text-lg"></i>
+        <span id="toastMsg">تغییرات ثبت شد</span>
+    </div>
+
+    <script>
+        // --- CLOUD SYNC CONFIG & MECHANISM (UNTOUCHED) ---
+        const JSONBIN_BIN_ID = '6b044f08ffd5d16053d7ea00';
+        const JSONBIN_MASTER_KEY = '$2a$10$mf3r36QgdJgv.oRG9zF/geYcgRtJVyG/phGsWgB8FdsZem1Sb4k.6';
+        const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
 
         const lavinSyncChannel = new BroadcastChannel('lavin_cafe_sync_channel');
 
-        const urlParams = new URLSearchParams(window.location.search);
-        const tableNum = urlParams.get('table');
-        document.getElementById('tableBadgeContainer').innerHTML = tableNum
-            ? `<div class="table-pill"><i class="fa-solid fa-chair"></i> میز شماره ${tableNum}</div>`
-            : `<div class="table-pill"><i class="fa-solid fa-sparkles"></i> خوش آمدید</div>`;
-
         const defaultCategories = ['بار گرم', 'بار سرد', 'کیک و دسر', 'غذا و اسنک'];
         const defaultProducts = [
-            { id: '1', name: 'اسپرسو دبل لاوین', category: 'بار گرم', price: 75000, status: 'موجود', desc: 'عصاره خالص ۱۰۰٪ دانه‌های عربیکا با رست مدیوم و کرمای غلیظ' },
-            { id: '2', name: 'کافه لاته مخصوص', category: 'بار گرم', price: 95000, status: 'موجود', desc: 'اسپرسو دبل به همراه شیر بخار داده شده مخملی و لاته آرت' },
-            { id: '3', name: 'آیس کارامل ماکیاتو', category: 'بار سرد', price: 115000, status: 'موجود', desc: 'ترکیب خنک اسپرسو، شیر تازه، یخ و سس کارامل دست‌ساز' },
-            { id: '4', name: 'کیک شکلاتی خیس', category: 'کیک و دسر', price: 120000, status: 'موجود', desc: 'کیک اسفنجی شکلاتی تازه همراه با گاناش گرم شکلات تلخ' }
+            { id: '1', name: 'اسپرسو دبل لاوین', category: 'بار گرم', cost: 35000, price: 75000, status: 'موجود', desc: 'عصاره خالص ۱۰۰٪ دانه‌های عربیکا' },
+            { id: '2', name: 'کافه لاته مخصوص', category: 'بار گرم', cost: 45000, price: 95000, status: 'موجود', desc: 'اسپرسو به همراه شیر مخملی و فوم شیر' },
+            { id: '3', name: 'آیس کارامل ماکیاتو', category: 'بار سرد', cost: 50000, price: 115000, status: 'موجود', desc: 'اسپرسو خنک، شیر، یخ و سس کارامل دست‌ساز' },
+            { id: '4', name: 'کیک شکلاتی خیس', category: 'کیک و دسر', cost: 55000, price: 120000, status: 'موجود', desc: 'کیک اسفنجی شکلاتی تازه همراه با گاناش شکلات تلخ' }
         ];
 
-        let categories = JSON.parse(localStorage.getItem('cafe_categories')) || defaultCategories;
-        let products = JSON.parse(localStorage.getItem('cafe_products')) || defaultProducts;
-        let activeCategory = 'همه';
-        let searchQuery = '';
+        let categories = JSON.parse(localStorage.getItem('cafe_categories')) || [...defaultCategories];
+        let products = JSON.parse(localStorage.getItem('cafe_products')) || [...defaultProducts];
+        let invoices = JSON.parse(localStorage.getItem('cafe_invoices')) || [];
+        let customers = JSON.parse(localStorage.getItem('cafe_customers')) || [
+            { id: '1', name: 'رضا اکبری', phone: '09121112233', visits: 5, points: 250 },
+            { id: '2', name: 'مینا رضایی', phone: '09354445566', visits: 2, points: 100 }
+        ];
+        let ingredients = JSON.parse(localStorage.getItem('cafe_ingredients')) || [
+            { id: '1', name: 'دانه قهوه عربیکا', stock: 8, unit: 'کیلوگرم', minStock: 3 },
+            { id: '2', name: 'شیر تازه پاستوریزه', stock: 12, unit: 'لیتر', minStock: 5 },
+            { id: '3', name: 'شکلات تلخ گاناش', stock: 2, unit: 'کیلوگرم', minStock: 4 }
+        ];
+        let shifts = JSON.parse(localStorage.getItem('cafe_shifts')) || [];
+        let currentInvoiceItems = [];
+        let lastUpdatedAt = Number(localStorage.getItem('cafe_menu_updated_at')) || 0;
+        let selectedProductIds = new Set();
 
-        async function loadProductsFromSupabase() {
+        function setAdminCloudBadge(state, text) {
+            const el = document.getElementById('adminCloudStatus');
+            if (!el) return;
+            el.className = `sync-pill ${state}`;
+            const icon = state === 'ok' ? 'fa-circle-check' : (state === 'err' ? 'fa-triangle-exclamation' : 'fa-cloud-arrow-up');
+            el.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${text}</span>`;
+        }
+
+        function buildCustomerMenuPayload(updatedAtTs) {
+            return {
+                updatedAt: updatedAtTs,
+                categories: [...categories],
+                products: products.map(p => ({
+                    id: String(p.id),
+                    name: p.name,
+                    category: p.category,
+                    price: Number(p.price) || 0,
+                    status: p.status || 'موجود',
+                    desc: p.desc || ''
+                }))
+            };
+        }
+
+        window.pushMenuToJSONBin = async function(showSuccessToast = false, successMsg = 'تغییرات در منوی مشتری ثبت شد.') {
+            const nowTs = Date.now();
+            lastUpdatedAt = nowTs;
+            localStorage.setItem('cafe_menu_updated_at', String(nowTs));
+            setAdminCloudBadge('', 'در حال ارسال به ابر...');
+
+            const payload = buildCustomerMenuPayload(nowTs);
             try {
-                const { data, error } = await supabase.from('cafe_lavin').select('*');
-                if (!error && data && data.length > 0) {
-                    products = data.map(item => ({
+                const res = await fetch(JSONBIN_URL, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': JSONBIN_MASTER_KEY
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) {
+                    const errText = await res.text().catch(() => '');
+                    throw new Error(`HTTP ${res.status} ${errText.slice(0, 60)}`);
+                }
+
+                setAdminCloudBadge('ok', `ابری synced (${products.length} آیتم)`);
+                if (showSuccessToast) {
+                    showToast(successMsg);
+                }
+                return true;
+            } catch (err) {
+                console.error('JSONBin PUT error:', err);
+                setAdminCloudBadge('err', `خطای ارسال: ${err.message}`);
+                showToast('ذخیره محلی انجام شد اما ارسال به ابر با خطا مواجه شد.', true);
+                return false;
+            }
+        };
+
+        async function syncInitialMenuFromJSONBin() {
+            setAdminCloudBadge('', 'در حال خواندن ابر...');
+            try {
+                const res = await fetch(`${JSONBIN_URL}/latest`, {
+                    method: 'GET',
+                    headers: {
+                        'X-Master-Key': JSONBIN_MASTER_KEY
+                    },
+                    cache: 'no-store'
+                });
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                const json = await res.json();
+                const record = json && json.record ? json.record : null;
+                if (!record) {
+                    setAdminCloudBadge('ok', `ابری متصل (${products.length} آیتم)`);
+                    return;
+                }
+
+                const remoteProds = Array.isArray(record.products) ? record.products : [];
+                const remoteCats = Array.isArray(record.categories) ? record.categories : [];
+
+                if (remoteProds.length === 0 && products.length > 0) {
+                    await pushMenuToJSONBin(false);
+                    return;
+                }
+
+                if (remoteProds.length > 0) {
+                    const localCostMap = new Map(products.map(p => [String(p.id), Number(p.cost) || 0]));
+                    products = remoteProds.map(item => ({
                         id: String(item.id),
                         name: item.name || '',
                         category: item.category || 'بار گرم',
+                        cost: localCostMap.has(String(item.id)) ? localCostMap.get(String(item.id)) : 0,
                         price: Number(item.price) || 0,
                         status: item.status || 'موجود',
                         desc: item.desc || ''
                     }));
-                    products.forEach(p => {
-                        if (p.category && !categories.includes(p.category)) {
-                            categories.push(p.category);
-                        }
-                    });
-                    localStorage.setItem('cafe_products', JSON.stringify(products));
-                    localStorage.setItem('cafe_categories', JSON.stringify(categories));
                 }
-                renderAll();
+
+                if (remoteCats.length > 0) {
+                    categories = [...remoteCats];
+                }
+                products.forEach(p => {
+                    if (p.category && !categories.includes(p.category)) {
+                        categories.push(p.category);
+                    }
+                });
+
+                if (record.updatedAt) {
+                    lastUpdatedAt = Number(record.updatedAt) || lastUpdatedAt;
+                    localStorage.setItem('cafe_menu_updated_at', String(lastUpdatedAt));
+                }
+
+                localStorage.setItem('cafe_products', JSON.stringify(products));
+                localStorage.setItem('cafe_categories', JSON.stringify(categories));
+                syncCategoryFilterOptions();
+                renderAdminTable();
+                setAdminCloudBadge('ok', `ابری متصل (${products.length} آیتم)`);
             } catch (err) {
-                console.error('Supabase fetch error:', err);
-                renderAll();
+                console.error('JSONBin GET error:', err);
+                setAdminCloudBadge('err', `خطای دریافت: ${err.message}`);
             }
         }
+        // --- END OF UNTOUCHED CLOUD SYNC ---
 
-        supabase
-            .channel('customer:cafe_lavin')
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'cafe_lavin' }, () => {
-                loadProductsFromSupabase();
-            })
-            .subscribe();
+        window.showCustomDialog = function({ title, message, confirmText = 'تأیید و حذف', cancelText = 'انصراف', isAlertOnly = false, onConfirm = null }) {
+            const modal = document.getElementById('customConfirmModal');
+            const box = document.getElementById('customConfirmBox');
+            const icon = document.getElementById('confirmIcon');
+            const titleEl = document.getElementById('confirmTitle');
+            const msgEl = document.getElementById('confirmMessage');
+            const okBtn = document.getElementById('confirmOkBtn');
+            const cancelBtn = document.getElementById('confirmCancelBtn');
 
-        lavinSyncChannel.onmessage = (event) => {
-            if (event.data && event.data.type === 'UPDATE_MENU') {
-                const storedCats = JSON.parse(localStorage.getItem('cafe_categories'));
-                const storedProds = JSON.parse(localStorage.getItem('cafe_products'));
-                if (storedCats) categories = storedCats;
-                if (storedProds) products = storedProds;
-                renderAll();
+            titleEl.innerText = title;
+            msgEl.innerText = message;
+            okBtn.innerText = confirmText;
+            cancelBtn.innerText = cancelText;
+
+            if (isAlertOnly) {
+                box.classList.add('warning-mode');
+                icon.className = 'fa-solid fa-triangle-exclamation';
+                cancelBtn.style.display = 'none';
+                okBtn.style.background = 'linear-gradient(135deg, var(--neon-amber), #d97706)';
+                okBtn.style.color = '#000';
+            } else {
+                box.classList.remove('warning-mode');
+                icon.className = 'fa-solid fa-trash-can';
+                cancelBtn.style.display = 'inline-flex';
+                okBtn.style.background = 'var(--neon-rose)';
+                okBtn.style.color = '#fff';
             }
+
+            modal.classList.add('active');
+
+            const closeDialog = () => {
+                modal.classList.remove('active');
+                okBtn.onclick = null;
+                cancelBtn.onclick = null;
+            };
+
+            cancelBtn.onclick = closeDialog;
+            okBtn.onclick = () => {
+                closeDialog();
+                if (typeof onConfirm === 'function') onConfirm();
+            };
         };
 
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'cafe_products' || e.key === 'cafe_categories') {
-                const storedCats = JSON.parse(localStorage.getItem('cafe_categories'));
-                const storedProds = JSON.parse(localStorage.getItem('cafe_products'));
-                if (storedCats) categories = storedCats;
-                if (storedProds) products = storedProds;
-                renderAll();
-            }
-        });
+        window.showToast = function(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.style.background = isError ? 'rgba(244, 63, 94, 0.95)' : 'rgba(16, 185, 129, 0.95)';
+            toast.style.color = isError ? '#fff' : '#000';
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2800);
+        };
 
-        function renderAll() {
-            if (activeCategory !== 'همه' && !categories.includes(activeCategory)) {
-                activeCategory = 'همه';
+        function saveLocalData(syncMenuToCloud = false, toastMsg = 'تغییرات در منوی مشتری ثبت شد.') {
+            localStorage.setItem('cafe_products', JSON.stringify(products));
+            localStorage.setItem('cafe_categories', JSON.stringify(categories));
+            localStorage.setItem('cafe_invoices', JSON.stringify(invoices));
+            localStorage.setItem('cafe_customers', JSON.stringify(customers));
+            localStorage.setItem('cafe_ingredients', JSON.stringify(ingredients));
+            localStorage.setItem('cafe_shifts', JSON.stringify(shifts));
+            lavinSyncChannel.postMessage({ type: 'UPDATE_MENU', timestamp: Date.now() });
+
+            if (syncMenuToCloud) {
+                pushMenuToJSONBin(true, toastMsg);
             }
-            renderBaristaSpotlight();
-            renderCategoriesNav();
-            renderMenuItems();
         }
 
-        function getCategoryIcon(cat) {
-            if (cat.includes('گرم') || cat.includes('قهوه')) return 'fa-mug-hot';
-            if (cat.includes('سرد') || cat.includes('آیس') || cat.includes('نوشیدنی')) return 'fa-glass-water';
-            if (cat.includes('کیک') || cat.includes('دسر')) return 'fa-cake-candles';
-            if (cat.includes('غذا') || cat.includes('اسنک') || cat.includes('صبحانه')) return 'fa-utensils';
-            return 'fa-star';
+        window.saveData = saveLocalData;
+
+        window.switchTab = function(tabName, btn) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+            btn.classList.add('active');
+            if(tabName === 'financials') renderFinancials();
+            if(tabName === 'loyalty') renderCustomers();
+            if(tabName === 'ingredients') renderIngredients();
+            if(tabName === 'shifts') {
+                updateLiveShiftPreview();
+                renderShifts();
+            }
+            if(tabName === 'invoices') renderInvoiceHistory();
+        };
+
+        function syncCategoryFilterOptions() {
+            const filterCatEl = document.getElementById('filterCategory');
+            const bulkCatEl = document.getElementById('bulkTargetCategory');
+            if (filterCatEl) {
+                const currentVal = filterCatEl.value;
+                filterCatEl.innerHTML = `<option value="ALL">همه دسته‌بندی‌ها</option>` +
+                    categories.map(c => `<option value="${c}">${c}</option>`).join('');
+                if ([...filterCatEl.options].some(o => o.value === currentVal)) {
+                    filterCatEl.value = currentVal;
+                }
+            }
+            if (bulkCatEl) {
+                bulkCatEl.innerHTML = `<option value="">تغییر دسته به...</option>` +
+                    categories.map(c => `<option value="${c}">${c}</option>`).join('');
+            }
         }
 
-        function renderBaristaSpotlight() {
-            const container = document.getElementById('baristaSpotlightContainer');
-            const availableItems = products.filter(p => p.status === 'موجود');
-            const featured = availableItems[0] || products[0];
+        window.resetMenuFilters = function() {
+            document.getElementById('adminSearch').value = '';
+            document.getElementById('filterCategory').value = 'ALL';
+            document.getElementById('filterStatus').value = 'ALL';
+            renderAdminTable();
+        };
 
-            if (!featured) {
-                container.innerHTML = '';
+        function getFilteredProducts() {
+            const search = (document.getElementById('adminSearch').value || '').toLowerCase().trim();
+            const catFilter = document.getElementById('filterCategory').value;
+            const statusFilter = document.getElementById('filterStatus').value;
+
+            return products.filter(p => {
+                const matchesSearch = !search ||
+                    (p.name || '').toLowerCase().includes(search) ||
+                    (p.category || '').toLowerCase().includes(search) ||
+                    (p.desc || '').toLowerCase().includes(search);
+                const matchesCat = catFilter === 'ALL' || p.category === catFilter;
+                const matchesStatus = statusFilter === 'ALL' || p.status === statusFilter;
+                return matchesSearch && matchesCat && matchesStatus;
+            });
+        }
+
+        function updateBulkToolbar() {
+            const toolbar = document.getElementById('bulkToolbar');
+            const countText = document.getElementById('selectedCountText');
+            const count = selectedProductIds.size;
+            countText.innerText = count;
+            if (count > 0) toolbar.classList.add('visible');
+            else toolbar.classList.remove('visible');
+        }
+
+        window.toggleSelectProduct = function(id, checked) {
+            const strId = String(id);
+            if (checked) selectedProductIds.add(strId);
+            else selectedProductIds.delete(strId);
+            updateBulkToolbar();
+            syncSelectAllCheckboxState();
+        };
+
+        window.toggleSelectAll = function(checked) {
+            const filtered = getFilteredProducts();
+            if (checked) {
+                filtered.forEach(p => selectedProductIds.add(String(p.id)));
+            } else {
+                filtered.forEach(p => selectedProductIds.delete(String(p.id)));
+            }
+            updateBulkToolbar();
+            renderAdminTable();
+        };
+
+        window.clearSelectedProducts = function() {
+            selectedProductIds.clear();
+            updateBulkToolbar();
+            renderAdminTable();
+        };
+
+        function syncSelectAllCheckboxState() {
+            const selectAllCb = document.getElementById('selectAllCheckbox');
+            const filtered = getFilteredProducts();
+            if (!selectAllCb) return;
+            if (filtered.length === 0) {
+                selectAllCb.checked = false;
+                selectAllCb.indeterminate = false;
+                return;
+            }
+            const selectedInFiltered = filtered.filter(p => selectedProductIds.has(String(p.id))).length;
+            selectAllCb.checked = selectedInFiltered === filtered.length;
+            selectAllCb.indeterminate = selectedInFiltered > 0 && selectedInFiltered < filtered.length;
+        }
+
+        window.toggleProductStatusInstant = function(id) {
+            const strId = String(id);
+            const target = products.find(p => String(p.id) === strId);
+            if (!target) return;
+            target.status = target.status === 'موجود' ? 'تمام شده' : 'موجود';
+            renderAdminTable();
+            saveLocalData(true, `وضعیت «${target.name}» به «${target.status}» تغییر کرد.`);
+        };
+
+        window.duplicateProduct = function(id) {
+            const source = products.find(p => String(p.id) === String(id));
+            if (!source) return;
+            const copy = {
+                ...source,
+                id: String(Date.now()),
+                name: `${source.name} (کپی)`
+            };
+            products.push(copy);
+            renderAdminTable();
+            saveLocalData(true, `نسخه کپی از «${source.name}» به منو اضافه شد.`);
+        };
+
+        window.bulkSetStatus = function(newStatus) {
+            if (selectedProductIds.size === 0) return;
+            let changedCount = 0;
+            products = products.map(p => {
+                if (selectedProductIds.has(String(p.id))) {
+                    changedCount++;
+                    return { ...p, status: newStatus };
+                }
+                return p;
+            });
+            renderAdminTable();
+            saveLocalData(true, `وضعیت ${changedCount} آیتم به «${newStatus}» تغییر یافت.`);
+        };
+
+        window.bulkChangeCategory = function(newCat) {
+            const selectEl = document.getElementById('bulkTargetCategory');
+            if (!newCat || selectedProductIds.size === 0) return;
+            let changedCount = 0;
+            products = products.map(p => {
+                if (selectedProductIds.has(String(p.id))) {
+                    changedCount++;
+                    return { ...p, category: newCat };
+                }
+                return p;
+            });
+            selectEl.value = '';
+            renderAdminTable();
+            saveLocalData(true, `دسته‌بندی ${changedCount} آیتم به «${newCat}» تغییر کرد.`);
+        };
+
+        window.bulkDeleteProducts = function() {
+            if (selectedProductIds.size === 0) return;
+            const count = selectedProductIds.size;
+            showCustomDialog({
+                title: 'حذف گروهی آیتم‌های منو',
+                message: `آیا از حذف ${count} آیتم انتخاب‌شده از منو اطمینان دارید؟`,
+                onConfirm: () => {
+                    products = products.filter(p => !selectedProductIds.has(String(p.id)));
+                    selectedProductIds.clear();
+                    updateBulkToolbar();
+                    renderAdminTable();
+                    saveLocalData(true, `${count} آیتم از منوی مشتری حذف شد.`);
+                }
+            });
+        };
+
+        function computeAdjustedPrice(basePrice, mode, val, roundStep) {
+            const price = Number(basePrice) || 0;
+            const numVal = Number(val) || 0;
+            let nextPrice = price;
+
+            if (mode === 'percent') {
+                nextPrice = price * (1 + (numVal / 100));
+            } else if (mode === 'fixed') {
+                nextPrice = price + numVal;
+            } else if (mode === 'set') {
+                nextPrice = numVal;
+            }
+
+            nextPrice = Math.max(0, nextPrice);
+            const step = Number(roundStep) || 1;
+            if (step > 1) {
+                nextPrice = Math.round(nextPrice / step) * step;
+            } else {
+                nextPrice = Math.round(nextPrice);
+            }
+            return nextPrice;
+        }
+
+        function getBulkTargetProducts() {
+            const scope = document.getElementById('bulkPriceScope').value;
+            const catVal = document.getElementById('bulkPriceCategorySelect').value;
+            if (scope === 'category') {
+                return products.filter(p => p.category === catVal);
+            }
+            if (scope === 'selected') {
+                return products.filter(p => selectedProductIds.has(String(p.id)));
+            }
+            return [...products];
+        }
+
+        window.openBulkPriceModal = function(initialScope = 'all') {
+            const catSelect = document.getElementById('bulkPriceCategorySelect');
+            catSelect.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+
+            const scopeSelect = document.getElementById('bulkPriceScope');
+            if (initialScope === 'selected' && selectedProductIds.size > 0) {
+                scopeSelect.value = 'selected';
+            } else {
+                scopeSelect.value = 'all';
+            }
+
+            document.getElementById('bulkPriceMode').value = 'percent';
+            document.getElementById('bulkPriceValue').value = '';
+            document.getElementById('bulkPriceRound').value = '1000';
+            renderBulkPricePreview();
+            document.getElementById('bulkPriceModal').classList.add('active');
+        };
+
+        window.closeBulkPriceModal = function() {
+            document.getElementById('bulkPriceModal').classList.remove('active');
+        };
+
+        window.renderBulkPricePreview = function() {
+            const scope = document.getElementById('bulkPriceScope').value;
+            const mode = document.getElementById('bulkPriceMode').value;
+            const val = document.getElementById('bulkPriceValue').value;
+            const roundStep = document.getElementById('bulkPriceRound').value;
+
+            document.getElementById('bulkPriceCatGroup').style.display = scope === 'category' ? 'block' : 'none';
+
+            const labelEl = document.getElementById('bulkPriceValueLabel');
+            if (mode === 'percent') labelEl.innerText = 'درصد تغییر (مثلاً 15 برای +15% یا -10 برای -10%)';
+            else if (mode === 'fixed') labelEl.innerText = 'مبلغ تغییر به تومان (مثلاً 25000 یا -15000)';
+            else labelEl.innerText = 'قیمت ثابت جدید به تومان';
+
+            const targets = getBulkTargetProducts();
+            document.getElementById('bulkAffectedCount').innerText = targets.length;
+
+            const sampleBox = document.getElementById('bulkSampleList');
+            if (targets.length === 0) {
+                sampleBox.innerHTML = `<span style="color:var(--neon-rose);">هیچ آیتمی در این محدوده قرار ندارد.</span>`;
                 return;
             }
 
-            container.innerHTML = `
-                <div class="spotlight-card" onclick="openItemDetail('${featured.id}')">
-                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
-                        <div style="flex:1;">
-                            <span class="spotlight-tag"><i class="fa-solid fa-crown"></i> پیشنهاد ویژه باریستا</span>
-                            <h2 style="font-size:16px; font-weight:900; color:#fff; margin-bottom:5px;">${featured.name}</h2>
-                            <p style="font-size:12px; color:var(--text-muted); line-height:1.5; margin-bottom:10px;">
-                                ${featured.desc || 'انتخاب ویژه سرآشپز و باریستای کافه لاوین با تازه‌ترین مواد اولیه'}
-                            </p>
-                            <div style="display:flex; align-items:center; gap:10px;">
-                                <span style="font-size:15px; font-weight:900; color:var(--neon-amber);">
-                                    ${new Intl.NumberFormat('fa-IR').format(featured.price)} <span style="font-size:10px; color:var(--text-muted);">تومان</span>
-                                </span>
-                                <span style="font-size:11px; color:var(--neon-cyan); font-weight:700;">
-                                    مشاهده جزئیات و انتخاب طعم <i class="fa-solid fa-chevron-left" style="font-size:9px;"></i>
-                                </span>
-                            </div>
-                        </div>
-                        <div style="width:56px; height:56px; border-radius:16px; background:rgba(245,158,11,0.18); border:1px solid rgba(245,158,11,0.4); display:flex; align-items:center; justify-content:center; font-size:24px; color:var(--neon-amber); flex-shrink:0;">
-                            <i class="fa-solid ${getCategoryIcon(featured.category)}"></i>
-                        </div>
+            sampleBox.innerHTML = targets.slice(0, 5).map(item => {
+                const nextP = computeAdjustedPrice(item.price, mode, val, roundStep);
+                return `
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); padding:6px 10px; border-radius:8px;">
+                        <span>${item.name}</span>
+                        <span>
+                            <span style="color:var(--text-muted); text-decoration:line-through;">${new Intl.NumberFormat('fa-IR').format(item.price)}</span>
+                            <i class="fa-solid fa-arrow-left" style="margin:0 6px; color:var(--neon-amber);"></i>
+                            <strong style="color:var(--neon-green);">${new Intl.NumberFormat('fa-IR').format(nextP)} تومان</strong>
+                        </span>
                     </div>
-                </div>
-            `;
-        }
-
-        function renderCategoriesNav() {
-            const nav = document.getElementById('categoriesNav');
-            let html = `
-                <button class="cat-chip ${activeCategory === 'همه' ? 'active' : ''}" onclick="selectCategory('همه')">
-                    <i class="fa-solid fa-border-all"></i> همه
-                </button>
-            `;
-
-            categories.forEach(cat => {
-                html += `
-                    <button class="cat-chip ${activeCategory === cat ? 'active' : ''}" onclick="selectCategory('${cat}')">
-                        <i class="fa-solid ${getCategoryIcon(cat)}"></i> ${cat}
-                    </button>
                 `;
+            }).join('') + (targets.length > 5 ? `<span style="font-size:11px; color:var(--text-muted);">و ${targets.length - 5} آیتم دیگر...</span>` : '');
+        };
+
+        window.applyBulkPriceChange = function(e) {
+            e.preventDefault();
+            const mode = document.getElementById('bulkPriceMode').value;
+            const val = document.getElementById('bulkPriceValue').value;
+            const roundStep = document.getElementById('bulkPriceRound').value;
+
+            if (val === '' || isNaN(Number(val))) {
+                showCustomDialog({
+                    title: 'مقدار نامعتبر',
+                    message: 'لطفاً مقدار تغییر قیمت را به درستی وارد کنید.',
+                    confirmText: 'متوجه شدم',
+                    isAlertOnly: true
+                });
+                return;
+            }
+
+            const targets = getBulkTargetProducts();
+            if (targets.length === 0) {
+                showCustomDialog({
+                    title: 'آیتمی یافت نشد',
+                    message: 'در محدوده انتخاب‌شده هیچ آیتمی برای تغییر قیمت وجود ندارد.',
+                    confirmText: 'باشه',
+                    isAlertOnly: true
+                });
+                return;
+            }
+
+            const targetIdSet = new Set(targets.map(t => String(t.id)));
+            products = products.map(p => {
+                if (!targetIdSet.has(String(p.id))) return p;
+                return {
+                    ...p,
+                    price: computeAdjustedPrice(p.price, mode, val, roundStep)
+                };
             });
-            nav.innerHTML = html;
-        }
 
-        window.selectCategory = function(cat) {
-            activeCategory = cat;
-            renderCategoriesNav();
-            renderMenuItems();
-        }
+            closeBulkPriceModal();
+            renderAdminTable();
+            saveLocalData(true, `قیمت ${targetIdSet.size} آیتم به‌صورت گروهی بروزرسانی شد.`);
+        };
 
-        window.handleSearchInput = function() {
-            const input = document.getElementById('menuSearchInput');
-            searchQuery = input.value.trim().toLowerCase();
-            document.getElementById('clearSearchBtn').style.display = searchQuery ? 'flex' : 'none';
-            renderMenuItems();
-        }
+        window.renderAdminTable = function() {
+            syncCategoryFilterOptions();
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
 
-        window.clearSearch = function() {
-            document.getElementById('menuSearchInput').value = '';
-            searchQuery = '';
-            document.getElementById('clearSearchBtn').style.display = 'none';
-            renderMenuItems();
-        }
+            const filtered = getFilteredProducts();
+            const soldOutCount = products.filter(p => p.status === 'تمام شده').length;
+            const totalVal = products.reduce((acc, p) => acc + p.price, 0);
+            const todaySales = invoices.reduce((acc, inv) => acc + inv.totalAmount, 0);
 
-        function renderMenuItems() {
-            const container = document.getElementById('menuItemsContainer');
-            const titleEl = document.getElementById('currentCategoryTitle');
-            const countEl = document.getElementById('itemsCountBadge');
+            document.getElementById('kpi-total').innerText = products.length;
+            document.getElementById('kpi-cats').innerText = categories.length;
+            document.getElementById('kpi-soldout').innerText = soldOutCount;
+            document.getElementById('kpi-today-sales').innerText = new Intl.NumberFormat('fa-IR').format(todaySales) + ' تومان';
+            document.getElementById('kpi-menu-value').innerText = new Intl.NumberFormat('fa-IR').format(totalVal) + ' تومان';
 
-            titleEl.innerText = searchQuery ? `نتایج جستجو برای «${searchQuery}»` : (activeCategory === 'همه' ? 'همه آیتم‌های منو' : activeCategory);
-
-            const filtered = products.filter(item => {
-                const matchCat = (activeCategory === 'همه') || (item.category === activeCategory);
-                const matchSearch = !searchQuery || 
-                    item.name.toLowerCase().includes(searchQuery) || 
-                    (item.desc && item.desc.toLowerCase().includes(searchQuery)) ||
-                    item.category.toLowerCase().includes(searchQuery);
-                return matchCat && matchSearch;
-            });
-
-            countEl.innerText = `${new Intl.NumberFormat('fa-IR').format(filtered.length)} آیتم`;
+            syncSelectAllCheckboxState();
+            updateBulkToolbar();
 
             if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div style="text-align:center; padding:45px 20px; background:var(--bg-surface); border-radius:18px; border:1px solid var(--border-subtle);">
-                        <i class="fa-solid fa-mug-saucer" style="font-size:32px; color:var(--text-muted); margin-bottom:10px; opacity:0.5;"></i>
-                        <p style="font-size:13px; color:var(--text-muted);">آیتمی مطابق جستجوی شما پیدا نشد.</p>
-                    </div>
-                `;
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:24px;">آیتمی مطابق با فیلترهای فعلی یافت نشد.</td></tr>`;
                 return;
             }
 
-            container.innerHTML = filtered.map((item, idx) => {
-                const isAvailable = item.status === 'موجود';
-                let psyTag = '';
-                if (!isAvailable) {
-                    psyTag = `<span class="psy-badge badge-out"><i class="fa-solid fa-circle-xmark"></i> تمام شده</span>`;
-                } else if (idx === 0) {
-                    psyTag = `<span class="psy-badge badge-hot"><i class="fa-solid fa-fire"></i> پرفروش</span>`;
-                } else if (item.category.includes('سرد')) {
-                    psyTag = `<span class="psy-badge badge-cyan"><i class="fa-solid fa-snowflake"></i> خنک و دلچسب</span>`;
-                }
+            filtered.forEach(p => {
+                const profit = p.price - (p.cost || 0);
+                const isAvailable = p.status === 'موجود';
+                const isChecked = selectedProductIds.has(String(p.id));
+                tbody.innerHTML += `
+                    <tr>
+                        <td style="text-align:center;">
+                            <input type="checkbox" class="row-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSelectProduct('${p.id}', this.checked)">
+                        </td>
+                        <td style="font-weight:800; color:white;">
+                            ${p.name}
+                            ${p.desc ? `<div style="font-size:11px; font-weight:400; color:var(--text-muted); margin-top:2px;">${p.desc}</div>` : ''}
+                        </td>
+                        <td><span class="badge" style="background:rgba(255,255,255,0.06); color:var(--neon-cyan);">${p.category}</span></td>
+                        <td>${new Intl.NumberFormat('fa-IR').format(p.cost || 0)} تومان</td>
+                        <td style="color:var(--neon-amber); font-weight:bold;">${new Intl.NumberFormat('fa-IR').format(p.price)} تومان</td>
+                        <td style="color:${profit >= 0 ? 'var(--neon-green)' : 'var(--neon-rose)'}; font-weight:bold;">${profit >= 0 ? '+' : ''}${new Intl.NumberFormat('fa-IR').format(profit)} تومان</td>
+                        <td>
+                            <button type="button" class="status-toggle-btn ${isAvailable ? 'available' : 'soldout'}" onclick="toggleProductStatusInstant('${p.id}')" title="کلیک برای تغییر وضعیت آنی">
+                                <i class="fa-solid ${isAvailable ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                                <span>${p.status}</span>
+                            </button>
+                        </td>
+                        <td>
+                            <div style="display:flex; gap:6px;">
+                                <button class="btn btn-secondary" style="padding:5px 10px;" onclick="duplicateProduct('${p.id}')" title="تکثیر سریع"><i class="fa-solid fa-copy"></i></button>
+                                <button class="btn btn-secondary" style="padding:5px 10px;" onclick="openProductModal('${p.id}')" title="ویرایش"><i class="fa-solid fa-pen"></i></button>
+                                <button class="btn btn-danger" style="padding:5px 10px;" onclick="deleteProduct('${p.id}')" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        };
 
+        window.renderFinancials = function() {
+            const todayTotal = invoices.reduce((acc, inv) => acc + inv.totalAmount, 0);
+            document.getElementById('finTodayCount').innerText = `${invoices.length} فاکتور`;
+            document.getElementById('finTodayTotal').innerText = `${new Intl.NumberFormat('fa-IR').format(todayTotal)} تومان`;
+            document.getElementById('finTodayProfit').innerText = `${new Intl.NumberFormat('fa-IR').format(Math.round(todayTotal * 0.45))} تومان`;
+
+            const container = document.getElementById('categoryFinancialList');
+            container.innerHTML = categories.map(cat => {
+                const catProducts = products.filter(p => p.category === cat);
+                const avgPrice = catProducts.length ? Math.round(catProducts.reduce((a,b) => a+b.price, 0) / catProducts.length) : 0;
                 return `
-                    <div class="item-card ${!isAvailable ? 'unavailable' : ''}" style="animation-delay: ${Math.min(idx * 0.04, 0.3)}s" onclick="openItemDetail('${item.id}')">
-                        <div class="item-icon-box">
-                            <i class="fa-solid ${getCategoryIcon(item.category)}"></i>
+                    <div style="background:rgba(0,0,0,0.3); padding:12px; border-radius:12px;">
+                        <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                            <span style="color:white; font-weight:bold;">${cat} (${catProducts.length} آیتم)</span>
+                            <span style="color:var(--neon-amber);">میانگین قیمت: ${new Intl.NumberFormat('fa-IR').format(avgPrice)} تومان</span>
                         </div>
-                        <div class="item-info">
-                            <div class="item-badges-row">
-                                <span style="font-size:10px; color:var(--text-muted);">${item.category}</span>
-                                ${psyTag}
-                            </div>
-                            <h3 class="item-name">${item.name}</h3>
-                            <p class="item-desc">${item.desc || 'تهیه شده با بهترین مواد اولیه در کافه لاوین'}</p>
-                        </div>
-                        <div class="item-price-col">
-                            <div>
-                                <div class="price-tag">${new Intl.NumberFormat('fa-IR').format(item.price)}</div>
-                                <div class="price-unit">تومان</div>
-                            </div>
-                            <span class="detail-hint">جزئیات <i class="fa-solid fa-angle-left"></i></span>
-                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: ${Math.min(catProducts.length * 20, 100)}%;"></div></div>
                     </div>
                 `;
             }).join('');
-        }
+        };
 
-        window.openItemDetail = function(id) {
-            const item = products.find(p => p.id === id);
-            if (!item) return;
+        window.renderCustomers = function() {
+            const tbody = document.getElementById('customerTableBody');
+            tbody.innerHTML = customers.map((c, idx) => {
+                let tier = 'عضو برنزی';
+                let tierColor = '#cd7f32';
+                if(c.visits >= 10) { tier = 'عضو طلایی VIP'; tierColor = '#f59e0b'; }
+                else if(c.visits >= 5) { tier = 'عضو نقره‌ای'; tierColor = '#94a3b8'; }
 
-            const isAvailable = item.status === 'موجود';
-            const isCoffeeOrDrink = item.category.includes('گرم') || item.category.includes('سرد') || item.name.includes('قهوه') || item.name.includes('لاته') || item.name.includes('اسپرسو');
-
-            let customOptionsHtml = '';
-            if (isCoffeeOrDrink) {
-                customOptionsHtml = `
-                    <div class="option-group-title"><i class="fa-solid fa-sliders text-amber-400"></i> انتخاب سبک سرو (جهت اعلام به باریستا):</div>
-                    <div class="option-pills" id="milkOptions">
-                        <button type="button" class="opt-pill selected" onclick="selectOptionPill(this)">شیر معمولی</button>
-                        <button type="button" class="opt-pill" onclick="selectOptionPill(this)">شیر کم‌چرب</button>
-                        <button type="button" class="opt-pill" onclick="selectOptionPill(this)">شیر نارگیل / بادام</button>
-                    </div>
-                    <div class="option-group-title"><i class="fa-solid fa-cubes-stacked text-cyan-400"></i> میزان شیرینی / طعم:</div>
-                    <div class="option-pills" id="sweetOptions">
-                        <button type="button" class="opt-pill selected" onclick="selectOptionPill(this)">استاندارد</button>
-                        <button type="button" class="opt-pill" onclick="selectOptionPill(this)">بدون شکر (تلخ)</button>
-                        <button type="button" class="opt-pill" onclick="selectOptionPill(this)">شیرین‌تر</button>
-                    </div>
+                return `
+                    <tr>
+                        <td style="font-weight:bold; color:white;">${c.name}</td>
+                        <td style="font-family:monospace;">${c.phone}</td>
+                        <td>
+                            <div class="stepper-control">
+                                <button class="stepper-btn" onclick="changeCustomerVisits(${idx}, -1)" title="کاهش">-</button>
+                                <span style="font-weight:800; min-width:24px; text-align:center; color:var(--neon-cyan);">${c.visits}</span>
+                                <button class="stepper-btn" onclick="changeCustomerVisits(${idx}, 1)" title="افزایش">+</button>
+                            </div>
+                        </td>
+                        <td style="color:var(--neon-amber); font-weight:bold;">${c.points} امتیاز</td>
+                        <td><span class="badge" style="background:${tierColor}22; color:${tierColor}; border:1px solid ${tierColor}55;">${tier}</span></td>
+                        <td>
+                            <div style="display:flex; gap:6px;">
+                                <button class="btn btn-secondary" style="padding:5px 10px;" onclick="openCustomerModal(${idx})" title="ویرایش"><i class="fa-solid fa-pen"></i></button>
+                                <button class="btn btn-danger" style="padding:5px 10px;" onclick="deleteCustomer(${idx})" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
                 `;
+            }).join('') || `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">مشتری ثبت‌نشده است.</td></tr>`;
+        };
+
+        window.changeCustomerVisits = function(idx, delta) {
+            if(customers[idx]) {
+                customers[idx].visits = Math.max(0, customers[idx].visits + delta);
+                customers[idx].points = Math.max(0, customers[idx].points + (delta * 50));
+                saveLocalData(false);
+                renderCustomers();
+                showToast(`تعداد مراجعات ${customers[idx].name} بروزرسانی شد.`);
+            }
+        };
+
+        window.openCustomerModal = function(idx = null) {
+            document.getElementById('customerForm').reset();
+            document.getElementById('editCustId').value = '';
+            if(idx !== null && customers[idx]) {
+                document.getElementById('custModalTitle').innerText = 'ویرایش اطلاعات مشتری';
+                document.getElementById('editCustId').value = idx;
+                document.getElementById('custName').value = customers[idx].name;
+                document.getElementById('custPhone').value = customers[idx].phone;
+                document.getElementById('custVisits').value = customers[idx].visits;
+                document.getElementById('custPoints').value = customers[idx].points;
             } else {
-                customOptionsHtml = `
-                    <div class="option-group-title"><i class="fa-solid fa-utensils text-amber-400"></i> نحوه سرو پیشنهادی:</div>
-                    <div class="option-pills">
-                        <button type="button" class="opt-pill selected" onclick="selectOptionPill(this)">سرو تازه در سالن</button>
-                        <button type="button" class="opt-pill" onclick="selectOptionPill(this)">بسته‌بندی بیرون‌بر</button>
-                    </div>
+                document.getElementById('custModalTitle').innerText = 'ثبت مشتری در باشگاه وفاداری';
+            }
+            document.getElementById('customerModal').classList.add('active');
+        };
+
+        window.closeCustomerModal = function() { document.getElementById('customerModal').classList.remove('active'); };
+
+        window.saveCustomer = function(e) {
+            e.preventDefault();
+            const editIdx = document.getElementById('editCustId').value;
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const visits = Number(document.getElementById('custVisits').value) || 0;
+            const points = Number(document.getElementById('custPoints').value) || 0;
+
+            if(editIdx !== '') {
+                customers[Number(editIdx)] = { ...customers[Number(editIdx)], name, phone, visits, points };
+                showToast('اطلاعات مشتری با موفقیت ویرایش شد.');
+            } else {
+                customers.push({ id: Date.now().toString(), name, phone, visits, points });
+                showToast('مشتری جدید با موفقیت در باشگاه ثبت شد.');
+            }
+            saveLocalData(false);
+            closeCustomerModal();
+            renderCustomers();
+        };
+
+        window.deleteCustomer = function(idx) {
+            showCustomDialog({
+                title: 'حذف عضو باشگاه مشتریان',
+                message: `آیا از حذف «${customers[idx].name}» از باشگاه مشتریان اطمینان دارید؟`,
+                onConfirm: () => {
+                    customers.splice(idx, 1);
+                    saveLocalData(false);
+                    renderCustomers();
+                    showToast('مشتری با موفقیت حذف شد.', true);
+                }
+            });
+        };
+
+        window.renderIngredients = function() {
+            const tbody = document.getElementById('ingredientTableBody');
+            tbody.innerHTML = ingredients.map((ing, idx) => {
+                const isLow = ing.stock <= ing.minStock;
+                return `
+                    <tr>
+                        <td style="font-weight:bold; color:white;">${ing.name}</td>
+                        <td>
+                            <div class="stepper-control">
+                                <button class="stepper-btn" onclick="adjustStock(${idx}, -1)" title="کاهش">-</button>
+                                <span style="color:${isLow ? 'var(--neon-rose)' : 'var(--neon-green)'}; font-weight:bold; min-width:26px; text-align:center;">${ing.stock}</span>
+                                <button class="stepper-btn" onclick="adjustStock(${idx}, 1)" title="افزایش">+</button>
+                            </div>
+                        </td>
+                        <td>${ing.unit}</td>
+                        <td>${ing.minStock} ${ing.unit}</td>
+                        <td><span class="badge" style="background:${isLow ? 'rgba(244,63,94,0.15)' : 'rgba(16,185,129,0.15)'}; color:${isLow ? 'var(--neon-rose)' : 'var(--neon-green)'};">${isLow ? '⚠️ هشدار کسری' : 'مطلوب'}</span></td>
+                        <td>
+                            <div style="display:flex; gap:6px;">
+                                <button class="btn btn-secondary" style="padding:5px 10px;" onclick="openIngredientModal(${idx})" title="ویرایش"><i class="fa-solid fa-pen"></i></button>
+                                <button class="btn btn-danger" style="padding:5px 10px;" onclick="deleteIngredient(${idx})" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
                 `;
+            }).join('') || `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">ماده اولیه‌ای ثبت نشده است.</td></tr>`;
+        };
+
+        window.openIngredientModal = function(idx = null) {
+            document.getElementById('ingredientForm').reset();
+            document.getElementById('editIngId').value = '';
+            if(idx !== null && ingredients[idx]) {
+                document.getElementById('ingModalTitle').innerText = 'ویرایش ماده اولیه انبار';
+                document.getElementById('editIngId').value = idx;
+                document.getElementById('ingName').value = ingredients[idx].name;
+                document.getElementById('ingStock').value = ingredients[idx].stock;
+                document.getElementById('ingUnit').value = ingredients[idx].unit;
+                document.getElementById('ingMin').value = ingredients[idx].minStock;
+            } else {
+                document.getElementById('ingModalTitle').innerText = 'افزودن ماده اولیه جدید';
+            }
+            document.getElementById('ingredientModal').classList.add('active');
+        };
+
+        window.closeIngredientModal = function() { document.getElementById('ingredientModal').classList.remove('active'); };
+
+        window.saveIngredient = function(e) {
+            e.preventDefault();
+            const editIdx = document.getElementById('editIngId').value;
+            const name = document.getElementById('ingName').value.trim();
+            const stock = Number(document.getElementById('ingStock').value);
+            const unit = document.getElementById('ingUnit').value.trim();
+            const minStock = Number(document.getElementById('ingMin').value);
+
+            if(editIdx !== '') {
+                ingredients[Number(editIdx)] = { ...ingredients[Number(editIdx)], name, stock, unit, minStock };
+                showToast('ماده اولیه ویرایش شد.');
+            } else {
+                ingredients.push({ id: Date.now().toString(), name, stock, unit, minStock });
+                showToast('ماده اولیه جدید به انبار افزوده شد.');
+            }
+            saveLocalData(false);
+            closeIngredientModal();
+            renderIngredients();
+        };
+
+        window.adjustStock = function(idx, val) {
+            ingredients[idx].stock = Math.max(0, ingredients[idx].stock + val);
+            saveLocalData(false);
+            renderIngredients();
+            showToast('موجودی انبار بروزرسانی شد.');
+        };
+
+        window.deleteIngredient = function(idx) {
+            showCustomDialog({
+                title: 'حذف ماده اولیه از انبار',
+                message: `آیا از حذف «${ingredients[idx].name}» از انبار اطمینان دارید؟`,
+                onConfirm: () => {
+                    ingredients.splice(idx, 1);
+                    saveLocalData(false);
+                    renderIngredients();
+                    showToast('ماده اولیه حذف شد.', true);
+                }
+            });
+        };
+
+        window.autoFillFromInvoices = function() {
+            let posTotal = 0;
+            let cashTotal = 0;
+            invoices.forEach(inv => {
+                if(inv.payMethod === 'نقدی') cashTotal += inv.totalAmount;
+                else posTotal += inv.totalAmount;
+            });
+            document.getElementById('shiftPosSales').value = posTotal;
+            document.getElementById('shiftCashSales').value = cashTotal;
+            updateLiveShiftPreview();
+            showToast(`فراخوانی موفق: ${invoices.length} فاکتور بررسی شد.`);
+        };
+
+        window.updateLiveShiftPreview = function() {
+            const posSales = Number(document.getElementById('shiftPosSales').value) || 0;
+            const cashSales = Number(document.getElementById('shiftCashSales').value) || 0;
+            const actualCash = Number(document.getElementById('shiftActualCash').value) || 0;
+
+            const totalShiftSales = posSales + cashSales;
+            const discrepancy = actualCash - cashSales;
+
+            document.getElementById('prevCashSales').innerText = new Intl.NumberFormat('fa-IR').format(cashSales) + ' تومان';
+            document.getElementById('prevActualCash').innerText = new Intl.NumberFormat('fa-IR').format(actualCash) + ' تومان';
+            document.getElementById('prevPosSales').innerText = new Intl.NumberFormat('fa-IR').format(posSales) + ' تومان';
+            document.getElementById('prevTotalShiftSales').innerText = new Intl.NumberFormat('fa-IR').format(totalShiftSales) + ' تومان';
+
+            const banner = document.getElementById('discrepancyBanner');
+            const textEl = document.getElementById('prevDiscrepancyText');
+
+            if(discrepancy === 0) {
+                banner.style.background = 'rgba(16, 185, 129, 0.15)';
+                banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+                textEl.style.color = 'var(--neon-green)';
+                textEl.innerText = '✅ صندوق کاملاً تراز است (بدون مغایرت نقدی)';
+            } else if(discrepancy > 0) {
+                banner.style.background = 'rgba(6, 182, 212, 0.15)';
+                banner.style.borderColor = 'rgba(6, 182, 212, 0.4)';
+                textEl.style.color = 'var(--neon-cyan)';
+                textEl.innerText = `➕ مازاد صندوق: ${new Intl.NumberFormat('fa-IR').format(discrepancy)} تومان`;
+            } else {
+                banner.style.background = 'rgba(244, 63, 94, 0.15)';
+                banner.style.borderColor = 'rgba(244, 63, 94, 0.4)';
+                textEl.style.color = 'var(--neon-rose)';
+                textEl.innerText = `⚠️ کسری صندوق: ${new Intl.NumberFormat('fa-IR').format(Math.abs(discrepancy))} تومان`;
+            }
+        };
+
+        window.renderShifts = function() {
+            const tbody = document.getElementById('shiftTableBody');
+            tbody.innerHTML = shifts.map((sh, idx) => {
+                let statusHtml = '';
+                if(sh.discrepancy === 0) {
+                    statusHtml = `<span class="badge" style="background:rgba(16,185,129,0.15); color:var(--neon-green);">تراز کامل</span>`;
+                } else if(sh.discrepancy > 0) {
+                    statusHtml = `<span class="badge" style="background:rgba(6,182,212,0.15); color:var(--neon-cyan);">مازاد: +${new Intl.NumberFormat('fa-IR').format(sh.discrepancy)}</span>`;
+                } else {
+                    statusHtml = `<span class="badge" style="background:rgba(244,63,94,0.15); color:var(--neon-rose);">کسری: ${new Intl.NumberFormat('fa-IR').format(sh.discrepancy)}</span>`;
+                }
+
+                const totalSales = sh.posSales + sh.cashSales;
+
+                return `
+                    <tr>
+                        <td>
+                            <strong style="display:block; color:white;">${sh.date}</strong>
+                            <span style="font-size:10px; color:var(--text-muted);">${sh.period}</span>
+                        </td>
+                        <td style="font-weight:bold; color:var(--neon-amber);">${sh.cashier}</td>
+                        <td>${new Intl.NumberFormat('fa-IR').format(sh.posSales)} تومان</td>
+                        <td>${new Intl.NumberFormat('fa-IR').format(sh.cashSales)} تومان</td>
+                        <td style="color:var(--neon-cyan); font-weight:bold;">${new Intl.NumberFormat('fa-IR').format(totalSales)} تومان</td>
+                        <td style="font-weight:bold;">${new Intl.NumberFormat('fa-IR').format(sh.actualCash)} تومان</td>
+                        <td>${statusHtml}</td>
+                        <td>
+                            <div style="display:flex; gap:6px;">
+                                <button class="btn btn-green" style="padding:5px 9px;" onclick="downloadShiftPDF(${idx})" title="دانلود PDF"><i class="fa-solid fa-file-pdf"></i></button>
+                                <button class="btn btn-secondary" style="padding:5px 9px;" onclick="editShift(${idx})" title="ویرایش"><i class="fa-solid fa-pen"></i></button>
+                                <button class="btn btn-danger" style="padding:5px 9px;" onclick="deleteShift(${idx})" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || `<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:20px;">هنوز شیفتی تسویه نشده است.</td></tr>`;
+        };
+
+        window.saveShift = function(e) {
+            e.preventDefault();
+            const editIdx = document.getElementById('editShiftId').value;
+            const cashier = document.getElementById('shiftCashier').value.trim();
+            const period = document.getElementById('shiftPeriod').value;
+            const posSales = Number(document.getElementById('shiftPosSales').value) || 0;
+            const cashSales = Number(document.getElementById('shiftCashSales').value) || 0;
+            const actualCash = Number(document.getElementById('shiftActualCash').value) || 0;
+            const notes = document.getElementById('shiftNotes').value.trim();
+
+            const discrepancy = actualCash - cashSales;
+
+            const shiftData = {
+                date: editIdx !== '' ? shifts[Number(editIdx)].date : new Date().toLocaleDateString('fa-IR') + ' - ' + new Date().toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}),
+                cashier,
+                period,
+                posSales,
+                cashSales,
+                actualCash,
+                discrepancy,
+                notes
+            };
+
+            if(editIdx !== '') {
+                shifts[Number(editIdx)] = shiftData;
+                showToast('گزارش تسویه شیفت با موفقیت ویرایش شد.');
+            } else {
+                shifts.unshift(shiftData);
+                showToast('تسویه شیفت با موفقیت ثبت و بایگانی شد.');
             }
 
-            document.getElementById('detailSheetContent').innerHTML = `
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
-                    <div style="display:flex; align-items:center; gap:12px;">
-                        <div style="width:52px; height:52px; border-radius:16px; background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.35); display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--neon-amber);">
-                            <i class="fa-solid ${getCategoryIcon(item.category)}"></i>
-                        </div>
+            saveLocalData(false);
+            resetShiftForm();
+            renderShifts();
+        };
+
+        window.editShift = function(idx) {
+            const sh = shifts[idx];
+            if(!sh) return;
+            document.getElementById('editShiftId').value = idx;
+            document.getElementById('shiftFormTitle').innerHTML = `<i class="fa-solid fa-pen"></i> ویرایش گزارش تسویه شیفت`;
+            document.getElementById('cancelShiftEditBtn').style.display = 'inline-flex';
+            document.getElementById('shiftSubmitBtn').innerHTML = `<i class="fa-solid fa-save"></i> ذخیره تغییرات شیفت`;
+
+            document.getElementById('shiftCashier').value = sh.cashier;
+            document.getElementById('shiftPeriod').value = sh.period;
+            document.getElementById('shiftPosSales').value = sh.posSales;
+            document.getElementById('shiftCashSales').value = sh.cashSales;
+            document.getElementById('shiftActualCash').value = sh.actualCash;
+            document.getElementById('shiftNotes').value = sh.notes || '';
+            updateLiveShiftPreview();
+        };
+
+        window.resetShiftForm = function() {
+            document.getElementById('shiftForm').reset();
+            document.getElementById('editShiftId').value = '';
+            document.getElementById('shiftFormTitle').innerHTML = `<i class="fa-solid fa-cash-register"></i> ثبت و تسویه شیفت (POS و نقدی)`;
+            document.getElementById('cancelShiftEditBtn').style.display = 'none';
+            document.getElementById('shiftSubmitBtn').innerHTML = `<i class="fa-solid fa-check-double"></i> ثبت و بستن شیفت`;
+            updateLiveShiftPreview();
+        };
+
+        window.deleteShift = function(idx) {
+            showCustomDialog({
+                title: 'حذف گزارش تسویه شیفت',
+                message: 'آیا از حذف این گزارش تسویه شیفت اطمینان دارید؟',
+                onConfirm: () => {
+                    shifts.splice(idx, 1);
+                    saveLocalData(false);
+                    renderShifts();
+                    showToast('گزارش شیفت حذف شد.', true);
+                }
+            });
+        };
+
+        window.downloadShiftPDF = function(idx) {
+            const sh = shifts[idx];
+            if(!sh) return;
+
+            const totalSales = sh.posSales + sh.cashSales;
+            const container = document.getElementById('hiddenShiftPrintContainer');
+            container.style.display = 'block';
+            container.innerHTML = `
+                <div style="background:#fff; color:#000; padding:24px; font-family:'Vazirmatn', sans-serif; direction:rtl;">
+                    <div style="border-bottom:2px solid #d97706; padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
-                            <span style="font-size:11px; color:var(--neon-cyan); font-weight:700;">${item.category}</span>
-                            <h3 style="font-size:17px; font-weight:900; color:#fff; margin-top:2px;">${item.name}</h3>
+                            <h2 style="margin:0; font-size:20px; color:#0f172a;">کافه لاوین (Lavin Cafe)</h2>
+                            <p style="margin:4px 0 0 0; font-size:12px; color:#64748b;">برگه رسمی تسویه حساب صندوق شیفت</p>
+                        </div>
+                        <div style="text-align:left; font-size:12px;">
+                            <p><strong>تاریخ ثبت:</strong> ${sh.date}</p>
+                            <p><strong>نوبت:</strong> ${sh.period}</p>
                         </div>
                     </div>
-                    <button type="button" onclick="closeItemModal()" style="background:rgba(255,255,255,0.08); border:none; color:#fff; width:32px; height:32px; border-radius:10px; cursor:pointer;">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-
-                <p style="font-size:13px; color:var(--text-muted); line-height:1.7; background:rgba(0,0,0,0.3); padding:12px 14px; border-radius:14px; border:1px solid var(--border-subtle);">
-                    ${item.desc || 'این آیتم با تازه‌ترین مواد اولیه و دستور اختصاصی کافه لاوین آماده می‌شود.'}
-                </p>
-
-                ${customOptionsHtml}
-
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:14px; border-top:1px dashed rgba(255,255,255,0.12);">
-                    <div>
-                        <span style="font-size:11px; color:var(--text-muted); display:block;">قیمت سرو:</span>
-                        <strong style="font-size:18px; font-weight:900; color:var(--neon-amber);">
-                            ${new Intl.NumberFormat('fa-IR').format(item.price)} <span style="font-size:11px;">تومان</span>
-                        </strong>
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:16px; font-size:13px;">
+                        <tr><td style="padding:8px; border:1px solid #cbd5e1; background:#f8fafc;"><strong>صندوق‌دار:</strong></td><td style="padding:8px; border:1px solid #cbd5e1;">${sh.cashier}</td></tr>
+                        <tr><td style="padding:8px; border:1px solid #cbd5e1; background:#f8fafc;"><strong>فروش کارتخوان (POS):</strong></td><td style="padding:8px; border:1px solid #cbd5e1;">${new Intl.NumberFormat('fa-IR').format(sh.posSales)} تومان</td></tr>
+                        <tr><td style="padding:8px; border:1px solid #cbd5e1; background:#f8fafc;"><strong>فروش نقدی سیستمی:</strong></td><td style="padding:8px; border:1px solid #cbd5e1;">${new Intl.NumberFormat('fa-IR').format(sh.cashSales)} تومان</td></tr>
+                        <tr><td style="padding:8px; border:1px solid #cbd5e1; background:#f8fafc;"><strong>مجموع کل فروش شیفت:</strong></td><td style="padding:8px; border:1px solid #cbd5e1; font-weight:bold;">${new Intl.NumberFormat('fa-IR').format(totalSales)} تومان</td></tr>
+                        <tr><td style="padding:8px; border:1px solid #cbd5e1; background:#f8fafc;"><strong>وجه نقد شمارش‌شده واقعی:</strong></td><td style="padding:8px; border:1px solid #cbd5e1; font-weight:bold;">${new Intl.NumberFormat('fa-IR').format(sh.actualCash)} تومان</td></tr>
+                        <tr><td style="padding:8px; border:1px solid #cbd5e1; background:#fffbeb;"><strong>مغایرت صندوق:</strong></td><td style="padding:8px; border:1px solid #cbd5e1; font-weight:bold;">${new Intl.NumberFormat('fa-IR').format(sh.discrepancy)} تومان</td></tr>
+                    </table>
+                    <p style="font-size:12px; color:#475569; margin-bottom:24px;"><strong>یادداشت:</strong> ${sh.notes || 'بدون یادداشت'}</p>
+                    <div style="display:flex; justify-content:space-between; margin-top:30px; font-size:12px; text-align:center;">
+                        <div style="width:180px;"><p style="margin-bottom:30px;">امضا صندوق‌دار</p><p>__________________</p></div>
+                        <div style="width:180px;"><p style="margin-bottom:30px;">تایید مدیریت کافه لاوین</p><p>__________________</p></div>
                     </div>
-                    <span class="psy-badge ${isAvailable ? 'badge-hot' : 'badge-out'}" style="padding:5px 12px; font-size:11px;">
-                        ${isAvailable ? 'آماده سفارش به باریستا' : 'در حال حاضر تمام شده'}
-                    </span>
                 </div>
-
-                <button type="button" class="close-sheet-btn" onclick="closeItemModal()">بستن و بازگشت به منو</button>
             `;
 
-            document.getElementById('itemDetailModal').classList.add('active');
+            const opt = {
+                margin: 8,
+                filename: `LavinCafe_ShiftReport_${Date.now()}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            showToast('در حال صدور گزارش PDF تسویه شیفت...');
+            html2pdf().from(container).set(opt).save().then(() => {
+                container.style.display = 'none';
+            });
+        };
+
+        window.openInvoiceModal = function(reissueIdx = null) {
+            document.getElementById('invDate').value = new Date().toLocaleDateString('fa-IR');
+            const select = document.getElementById('invSelectProduct');
+            select.innerHTML = products.map(p => `<option value="${p.id}">${p.name} | ${new Intl.NumberFormat('fa-IR').format(p.price)} تومان</option>`).join('');
+
+            if (reissueIdx !== null && invoices[reissueIdx]) {
+                const sourceInv = invoices[reissueIdx];
+                document.getElementById('invModalTitle').innerText = `صدور مجدد فاکتور (مرجع: ${sourceInv.id})`;
+                document.getElementById('invTableNum').value = sourceInv.table || 'میز ۴';
+                document.getElementById('invPayMethod').value = sourceInv.payMethod || 'کارتخوان';
+                currentInvoiceItems = Array.isArray(sourceInv.items)
+                    ? sourceInv.items.map(it => ({ ...it }))
+                    : [];
+                showToast(`فاکتور ${sourceInv.id} برای صدور مجدد بارگذاری شد.`);
+            } else {
+                document.getElementById('invModalTitle').innerText = 'صدور فاکتور رسمی کافه لاوین';
+                document.getElementById('invTableNum').value = 'میز ۴';
+                document.getElementById('invPayMethod').value = 'کارتخوان';
+                currentInvoiceItems = [];
+            }
+
+            renderInvoiceItemsList();
+            renderInvoicePreview();
+            document.getElementById('invoiceModal').classList.add('active');
+        };
+
+        window.reissueInvoice = function(idx) {
+            openInvoiceModal(idx);
+        };
+
+        window.closeInvoiceModal = function() { document.getElementById('invoiceModal').classList.remove('active'); };
+
+        window.addInvoiceItem = function() {
+            const id = document.getElementById('invSelectProduct').value;
+            const qty = Number(document.getElementById('invAddQty').value) || 1;
+            const item = products.find(p => p.id === id);
+            if(!item) return;
+
+            const existing = currentInvoiceItems.find(i => i.id === id);
+            if(existing) existing.qty += qty;
+            else currentInvoiceItems.push({ ...item, qty });
+
+            renderInvoiceItemsList();
+            renderInvoicePreview();
+        };
+
+        window.removeInvoiceItem = function(idx) {
+            currentInvoiceItems.splice(idx, 1);
+            renderInvoiceItemsList();
+            renderInvoicePreview();
+        };
+
+        window.renderInvoiceItemsList = function() {
+            const tbody = document.getElementById('invCurrentItemsBody');
+            tbody.innerHTML = currentInvoiceItems.map((item, idx) => `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.qty}</td>
+                    <td>${new Intl.NumberFormat('fa-IR').format(item.price)}</td>
+                    <td style="color:var(--neon-amber); font-weight:bold;">${new Intl.NumberFormat('fa-IR').format(item.price * item.qty)}</td>
+                    <td><button class="btn btn-danger" style="padding:2px 6px;" onclick="removeInvoiceItem(${idx})"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+            `).join('') || `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">هیچ آیتمی اضافه نشده است.</td></tr>`;
+        };
+
+        window.renderInvoicePreview = function() {
+            const tableNum = document.getElementById('invTableNum').value;
+            const dateStr = document.getElementById('invDate').value;
+            const payMethod = document.getElementById('invPayMethod').value;
+            const total = currentInvoiceItems.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            let rowsHtml = currentInvoiceItems.map((item, i) => `
+                <tr style="border-bottom:1px solid #ddd; text-align:center; font-size:12px;">
+                    <td style="padding:6px; border:1px solid #ccc;">${i+1}</td>
+                    <td style="padding:6px; border:1px solid #ccc; text-align:right;">${item.name}</td>
+                    <td style="padding:6px; border:1px solid #ccc;">${item.qty}</td>
+                    <td style="padding:6px; border:1px solid #ccc;">${new Intl.NumberFormat('fa-IR').format(item.price)}</td>
+                    <td style="padding:6px; border:1px solid #ccc; font-weight:bold;">${new Intl.NumberFormat('fa-IR').format(item.price * item.qty)}</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('printableInvoiceArea').innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #d97706; padding-bottom:10px; margin-bottom:12px;">
+                    <div>
+                        <h2 style="margin:0; color:#000; font-size:18px;">کافه لاوین (Lavin Cafe)</h2>
+                        <p style="margin:2px 0 0 0; font-size:10px; color:#555;">فاکتور فروش رسمی سرویس کافه</p>
+                    </div>
+                    <div style="text-align:left; font-size:11px; color:#333;">
+                        <p style="margin:0;"><strong>تاریخ:</strong> ${dateStr}</p>
+                        <p style="margin:2px 0 0 0;"><strong>شماره/میز:</strong> ${tableNum}</p>
+                    </div>
+                </div>
+
+                <table style="width:100%; border-collapse:collapse; margin-bottom:12px;">
+                    <thead>
+                        <tr style="background:#f3f4f6; font-size:11px;">
+                            <th style="padding:6px; border:1px solid #ccc;">#</th>
+                            <th style="padding:6px; border:1px solid #ccc; text-align:right;">نام آیتم</th>
+                            <th style="padding:6px; border:1px solid #ccc;">تعداد</th>
+                            <th style="padding:6px; border:1px solid #ccc;">قیمت واحد</th>
+                            <th style="padding:6px; border:1px solid #ccc;">مبلغ کل</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml || '<tr><td colspan="5" style="text-align:center; padding:10px;">آیتمی انتخاب نشده است</td></tr>'}</tbody>
+                </table>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:bold; background:#fffbeb; padding:8px 12px; border-radius:6px; border:1px solid #fde68a;">
+                    <span>پرداخت: ${payMethod}</span>
+                    <span>مبلغ قابل پرداخت: ${new Intl.NumberFormat('fa-IR').format(total)} تومان</span>
+                </div>
+            `;
+        };
+
+        window.saveAndDownloadInvoicePDF = function() {
+            if(currentInvoiceItems.length === 0) {
+                showCustomDialog({
+                    title: 'فاکتور خالی است',
+                    message: 'لطفاً ابتدا حداقل یک آیتم به فاکتور اضافه کنید.',
+                    confirmText: 'متوجه شدم',
+                    isAlertOnly: true
+                });
+                return;
+            }
+
+            const total = currentInvoiceItems.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            const invObj = {
+                id: 'LV-' + Math.floor(1000 + Math.random() * 9000),
+                table: document.getElementById('invTableNum').value,
+                date: document.getElementById('invDate').value,
+                payMethod: document.getElementById('invPayMethod').value,
+                totalAmount: total,
+                items: [...currentInvoiceItems]
+            };
+
+            invoices.unshift(invObj);
+            saveLocalData(false);
+
+            const element = document.getElementById('printableInvoiceArea');
+            const opt = {
+                margin:       5,
+                filename:     `LavinCafe_Invoice_${invObj.id}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'mm', format: 'a5', orientation: 'portrait' }
+            };
+
+            showToast('فاکتور ثبت و فایل PDF دانلود شد.');
+            html2pdf().from(element).set(opt).save().then(() => {
+                closeInvoiceModal();
+                renderInvoiceHistory();
+                renderAdminTable();
+            });
+        };
+
+        window.renderInvoiceHistory = function() {
+            const tbody = document.getElementById('invoiceTableBody');
+            tbody.innerHTML = invoices.map((inv, idx) => `
+                <tr>
+                    <td style="font-weight:bold; color:var(--neon-amber);">${inv.id}</td>
+                    <td>${inv.table}</td>
+                    <td>${inv.date}</td>
+                    <td style="color:var(--neon-green); font-weight:bold;">${new Intl.NumberFormat('fa-IR').format(inv.totalAmount)} تومان</td>
+                    <td>${inv.payMethod}</td>
+                    <td>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn btn-cyan" style="padding:4px 10px;" onclick="reissueInvoice(${idx})" title="صدور مجدد فاکتور"><i class="fa-solid fa-rotate-right"></i> صدور مجدد</button>
+                            <button class="btn btn-danger" style="padding:4px 8px;" onclick="deleteInvoice(${idx})" title="حذف فاکتور"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('') || `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">هنوز فاکتوری ثبت نشده است.</td></tr>`;
+        };
+
+        window.deleteInvoice = function(idx) {
+            showCustomDialog({
+                title: 'حذف فاکتور فروش',
+                message: `آیا از حذف فاکتور شماره «${invoices[idx].id}» اطمینان دارید؟`,
+                onConfirm: () => {
+                    invoices.splice(idx, 1);
+                    saveLocalData(false);
+                    renderInvoiceHistory();
+                    renderAdminTable();
+                    showToast('فاکتور با موفقیت حذف شد.', true);
+                }
+            });
+        };
+
+        // PRODUCT MODAL & CRUD (SYNCED WITH JSONBIN)
+        window.openProductModal = function(id = null) {
+            document.getElementById('productForm').reset();
+            document.getElementById('editId').value = '';
+            document.getElementById('pCategory').innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+
+            if(id) {
+                const item = products.find(p => String(p.id) === String(id));
+                if(item) {
+                    document.getElementById('modalTitle').innerText = 'ویرایش آیتم منو';
+                    document.getElementById('editId').value = item.id;
+                    document.getElementById('pName').value = item.name;
+                    document.getElementById('pCategory').value = item.category;
+                    document.getElementById('pCost').value = item.cost || 0;
+                    document.getElementById('pPrice').value = item.price;
+                    document.getElementById('pStatus').value = item.status;
+                    document.getElementById('pDesc').value = item.desc || '';
+                }
+            } else {
+                document.getElementById('modalTitle').innerText = 'ثبت آیتم جدید به منوی کافه لاوین';
+            }
+            document.getElementById('productModal').classList.add('active');
+        };
+
+        window.closeProductModal = function() { document.getElementById('productModal').classList.remove('active'); };
+
+        window.saveProduct = function(e) {
+            e.preventDefault();
+            const rawId = document.getElementById('editId').value;
+            const stringId = rawId ? String(rawId) : String(Date.now());
+            const newObj = {
+                id: stringId,
+                name: document.getElementById('pName').value.trim(),
+                category: document.getElementById('pCategory').value,
+                cost: Number(document.getElementById('pCost').value) || 0,
+                price: Number(document.getElementById('pPrice').value) || 0,
+                status: document.getElementById('pStatus').value,
+                desc: document.getElementById('pDesc').value.trim()
+            };
+
+            if(rawId) {
+                products = products.map(p => String(p.id) === String(rawId) ? newObj : p);
+            } else {
+                products.push(newObj);
+            }
+
+            closeProductModal();
+            renderAdminTable();
+            saveLocalData(true, rawId ? 'آیتم در منوی مشتری بروزرسانی شد.' : 'آیتم جدید به منوی مشتری ارسال شد.');
+        };
+
+        window.deleteProduct = function(id) {
+            const item = products.find(p => String(p.id) === String(id));
+            showCustomDialog({
+                title: 'حذف آیتم از منو',
+                message: `آیا از حذف «${item ? item.name : 'این آیتم'}» از منو اطمینان دارید؟`,
+                onConfirm: () => {
+                    products = products.filter(p => String(p.id) !== String(id));
+                    selectedProductIds.delete(String(id));
+                    renderAdminTable();
+                    saveLocalData(true, 'آیتم از منوی مشتری حذف شد.');
+                }
+            });
+        };
+
+        window.openCategoriesModal = function() { renderCatList(); document.getElementById('categoriesModal').classList.add('active'); };
+        window.closeCategoriesModal = function() { document.getElementById('categoriesModal').classList.remove('active'); };
+        window.renderCatList = function() {
+            document.getElementById('catList').innerHTML = categories.map((c, i) => `
+                <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.04); padding:8px 12px; border-radius:10px; font-size:12px;">
+                    <span>${c}</span>
+                    <button class="btn btn-danger" style="padding:2px 8px; font-size:10px;" onclick="removeCategory(${i})"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        };
+
+        window.addCategory = function() {
+            const val = document.getElementById('newCatInput').value.trim();
+            if(val && !categories.includes(val)) {
+                categories.push(val);
+                document.getElementById('newCatInput').value = '';
+                renderCatList();
+                renderAdminTable();
+                saveLocalData(true, 'دسته‌بندی جدید در منوی مشتری ثبت شد.');
+            }
+        };
+
+        window.removeCategory = function(index) {
+            categories.splice(index, 1);
+            renderCatList();
+            renderAdminTable();
+            saveLocalData(true, 'دسته‌بندی از منوی مشتری حذف شد.');
+        };
+
+        // QR CODE GENERATOR WITH REFERENCE MENU SITE
+        function getDefaultMenuRefUrl() {
+            const savedRef = localStorage.getItem('lavin_qr_ref_url');
+            if (savedRef && savedRef.trim()) return savedRef.trim();
+            return window.location.href.replace(/\/[^/]*$/, '/index.html');
         }
 
-        window.selectOptionPill = function(btn) {
-            const parent = btn.parentElement;
-            parent.querySelectorAll('.opt-pill').forEach(el => el.classList.remove('selected'));
-            btn.classList.add('selected');
+        function buildTableMenuUrl(refRaw, tableNum) {
+            let cleanRef = (refRaw || '').trim();
+            if (!cleanRef) cleanRef = getDefaultMenuRefUrl();
+            if (!/^https?:\/\//i.test(cleanRef) && !cleanRef.startsWith('file://')) {
+                cleanRef = 'https://' + cleanRef;
+            }
+            const separator = cleanRef.includes('?') ? '&' : '?';
+            return `${cleanRef}${separator}table=${encodeURIComponent(tableNum || 1)}`;
         }
 
-        window.closeItemModal = function() {
-            document.getElementById('itemDetailModal').classList.remove('active');
-        }
+        window.saveQrRefUrl = function() {
+            const inputVal = document.getElementById('qrRefUrlInput').value.trim();
+            if (!inputVal) {
+                showToast('لطفاً آدرس رفرنس منوی مشتری را وارد کنید.', true);
+                return;
+            }
+            localStorage.setItem('lavin_qr_ref_url', inputVal);
+            generateQrLink(false);
+            showToast('آدرس رفرنس منوی مشتری ذخیره شد.');
+        };
 
-        loadProductsFromSupabase();
+        window.openQrModal = function() {
+            document.getElementById('qrRefUrlInput').value = getDefaultMenuRefUrl();
+            document.getElementById('qrModal').classList.add('active');
+            generateQrLink(false);
+        };
+
+        window.closeQrModal = function() { document.getElementById('qrModal').classList.remove('active'); };
+
+        window.downloadQrImage = function(tableNum) {
+            const canvas = document.querySelector('#qrCanvasTarget canvas');
+            const img = document.querySelector('#qrCanvasTarget img');
+            let dataUrl = '';
+            if (canvas) {
+                dataUrl = canvas.toDataURL('image/png');
+            } else if (img && img.src) {
+                dataUrl = img.src;
+            }
+            if (!dataUrl) {
+                showToast('تصویر QR برای دانلود یافت نشد.', true);
+                return;
+            }
+            const link = document.createElement('a');
+            link.download = `LavinCafe_Table_${tableNum}_QR.png`;
+            link.href = dataUrl;
+            link.click();
+            showToast(`تصویر QR میز شماره ${tableNum} دانلود شد.`);
+        };
+
+        window.copyQrLink = function(linkText) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(linkText).then(() => showToast('لینک میز کپی شد.')).catch(() => {});
+            }
+        };
+
+        window.generateQrLink = function(notify = true) {
+            const num = document.getElementById('tableInput').value || 1;
+            const refUrl = document.getElementById('qrRefUrlInput').value;
+            const finalLink = buildTableMenuUrl(refUrl, num);
+
+            const box = document.getElementById('qrOutputBox');
+            box.innerHTML = `
+                <div class="qr-card-preview">
+                    <div style="font-size:11px; font-weight:800; color:#d97706;">کافه لاوین | Lavin Cafe</div>
+                    <div style="font-size:15px; font-weight:900; color:#0f172a;">منوی دیجیتال میز شماره ${num}</div>
+                    <div class="qr-code-holder" id="qrCanvasTarget"></div>
+                    <div style="font-size:10px; font-family:monospace; color:#475569; word-break:break-all; max-width:100%;">${finalLink}</div>
+                </div>
+                <div style="display:flex; gap:8px; margin-top:12px;">
+                    <button type="button" class="btn btn-green" style="flex:1; justify-content:center;" onclick="downloadQrImage('${num}')">
+                        <i class="fa-solid fa-download"></i> دانلود تصویر QR
+                    </button>
+                    <button type="button" class="btn btn-secondary" style="flex:1; justify-content:center;" onclick="copyQrLink('${finalLink.replace(/'/g, "\\'")}')">
+                        <i class="fa-solid fa-copy"></i> کپی لینک
+                    </button>
+                </div>
+            `;
+
+            const targetEl = document.getElementById('qrCanvasTarget');
+            if (typeof QRCode !== 'undefined' && targetEl) {
+                new QRCode(targetEl, {
+                    text: finalLink,
+                    width: 176,
+                    height: 176,
+                    colorDark: '#0f172a',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }
+
+            if (notify) {
+                showToast(`QR Code میز شماره ${num} تولید شد.`);
+            }
+        };
+
+        syncCategoryFilterOptions();
+        renderAdminTable();
+        updateLiveShiftPreview();
+        syncInitialMenuFromJSONBin();
     </script>
 </body>
 </html>
